@@ -9,7 +9,7 @@
   color-scheme:dark;
   --void:#0a1322; --deep:#070d18; --panel:#101c30; --panel2:#16253e; --line:#25385a;
   --ink:#ece6d8; --muted:#95a2b6; --amber:#f2a93b; --amber-ink:#1d1405;
-  --ice:#86c9ea; --good:#6cc790; --bad:#f2705f; --sheet:#2a1410;
+  --ice:#86c9ea; --good:#4ecdc4; --bad:#f2705f; --sheet:#2a1410;
   --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
   --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -21,7 +21,7 @@ body{margin:0;font:15px/1.45 var(--f-body);overflow:hidden}
 /* calm view (v25.8, ACT-092): bigger text, no motion, fewer numbers, buy/sell cues */
 body.calm{font-size:17px}.calm .small{font-size:15px}.calm .nm small{font-size:13px}.calm .eyebrow{font-size:12px}.calm .good .px b{font-size:18px}.calm .nm b{font-size:17px}
 body.calm *{transition:none!important;animation:none!important}.calm .ticker,.calm .mk-sub .muted,.calm .mk-sub .rep{display:none!important}
-.cue{display:inline-block;font:600 11px/1.6 var(--f-mono);letter-spacing:.04em;padding:0 6px;border-radius:4px;margin-right:4px}.cue.buy{background:rgba(110,190,130,.18);color:var(--good)}.cue.sell{background:rgba(242,169,59,.18);color:var(--amber)}
+.cue{display:inline-block;font:600 11px/1.6 var(--f-mono);letter-spacing:.04em;padding:0 6px;border-radius:4px;margin-right:4px}.cue.buy{background:rgba(78,205,196,.18);color:var(--good)}.cue.sell{background:rgba(242,169,59,.18);color:var(--amber)}
 .goalline{margin-top:6px;font:600 13px/1.4 var(--f-mono);color:var(--ice)}
 /* v25.10 (ACT-125): goal bar, mission card, debt button, recap */
 .goal{display:block;width:100%;margin:6px 0 8px;padding:0;background:none;border:0;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;color:inherit;line-height:1.3}
@@ -140,7 +140,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:800;text-transform:uppercase;l
 .sheet .grab{width:44px;height:4px;border-radius:2px;background:rgba(236,230,216,.3);margin:8px auto 0}
 .sheet-head{padding-block:10px 4px;display:flex;justify-content:space-between;align-items:end;gap:10px}
 .sheet-head h2{font-size:28px}
-.sheet-body{overflow-y:auto;overscroll-behavior:contain;padding-block:8px 12px;display:grid;gap:12px;align-content:start}
+.sheet-body{grid-auto-rows:max-content;overflow-y:auto;overscroll-behavior:contain;padding-block:8px 12px;display:grid;gap:12px;align-content:start}
 .sheet-foot{padding-block:10px calc(12px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;border-top:1px solid rgba(242,169,59,.25)}
 .sheet .kv dt{color:#c9b9a8}
 .trade-row{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:center}
@@ -277,12 +277,12 @@ tr.pick{cursor:pointer} tr.pick:hover td{background:var(--panel2)}
   #app{z-index:1}
   #bgmap{display:block;position:fixed;inset:0;width:100vw;height:100vh;z-index:0}
   #bglabels{display:block;position:fixed;inset:0;z-index:0;pointer-events:none}
-  #bghint{display:block;position:fixed;left:18px;bottom:14px;z-index:0;font:500 10.5px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#5d6b80;pointer-events:none}
+  #bghint{display:block;position:fixed;left:18px;bottom:14px;z-index:0;font:500 10.5px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);pointer-events:none}
 }
 .bgl{position:absolute;left:0;top:0;background:none;border:0;padding:3px 6px;margin:0;font:500 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#95a2b6;white-space:nowrap;pointer-events:auto;cursor:pointer;border-radius:3px}
 .bgl:hover,.bgl:focus-visible{color:var(--ink);background:rgba(16,28,48,.85)}
-.bgl.here{color:var(--good)} .bgl.sel{color:var(--amber)} .bgl.ref{color:#5d6b80;pointer-events:none;cursor:default}
-.bgcap{position:absolute;bottom:40px;transform:translateX(-50%);font:500 10.5px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#5d6b80;white-space:nowrap;pointer-events:none}
+.bgl.here{color:var(--good)} .bgl.sel{color:var(--amber)} .bgl.ref{color:var(--muted);pointer-events:none;cursor:default}
+.bgcap{position:absolute;bottom:40px;transform:translateX(-50%);font:500 10.5px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;pointer-events:none}
 
 </style>
 </head>
@@ -313,7 +313,7 @@ const isBeginner = () => !!(S && S.mode === 'beginner');
 const activeGoods = () => GOODS.filter(g => !g.flag || !!(S && S.rules && S.rules[g.flag]));   // v25.13: flagged goods exist only in missions whose rules turn them on
 const goodsFor = () => isBeginner() ? GOODS.filter(g => BEGIN.goods.includes(g.id)) : activeGoods();
 // v25.9.1 end flow (ACT-117): auto end at the last possible move, clarity rating at 75%, report ask at the end.
-const ASK_KEY = 'forkline-ask-v1', ASK_BUILD = 'v25.14', REPORT_URL = /(^|\.)playforkline\.com$/.test(location.hostname) ? '/report/' : 'https://playforkline.com/report/';
+const ASK_KEY = 'forkline-ask-v1', ASK_BUILD = 'v25.15', REPORT_URL = /(^|\.)playforkline\.com$/.test(location.hostname) ? '/report/' : 'https://playforkline.com/report/';
 function askState(){try{return JSON.parse(localStorage.getItem(ASK_KEY)||'{}')||{};}catch(e){return {};}}
 function askSave(o){try{localStorage.setItem(ASK_KEY,JSON.stringify(o));}catch(e){}}
 try{if(/[?&]resetask\b/.test(location.search))localStorage.removeItem(ASK_KEY);}catch(e){}
@@ -1369,7 +1369,7 @@ function openUpgrades(){
     actions:[{label:'Close',kind:'ghost',fn:()=>{closeSheet();render();}}]});}
 function openMenu(){
   openSheet({eyebrow:`Day ${Math.min(S.day,S.total)} of ${S.total} · saved after every action`,title:'Menu',
-    body:`<p>Your mission is saved. Going to the main menu does not end it: tap <b>Continue mission</b> there to pick up here.</p><span class="eyebrow">Tips</span><div class="tipmode seg" role="group" aria-label="Tips">${[['guided','Guided'],['light','Light'],['off','Off']].map(([k,l])=>`<button type="button" data-tm="${k}" aria-pressed="${TIPS.mode===k}">${l}</button>`).join('')}</div><p class="small muted">Guided teaches as you go. Light shows only celebrations and reminders. <button class="linkbtn" type="button" id="tip-reset">Reset tips</button></p><span class="eyebrow">Sound</span><div class="tipmode seg" role="group" aria-label="Sound">${[[1,'On'],[0,'Off']].map(([k,l])=>`<button type="button" data-snd="${k}" aria-pressed="${!!SND.on===!!k}">${l}</button>`).join('')}</div><label class="small muted sndvol" for="snd-vol">Volume <input type="range" id="snd-vol" min="0.1" max="1" step="0.1" value="${SND.vol}" ${SND.on?'':'disabled'}></label><p class="small muted">Sounds mark trades, travel and events. Everything they tell you is also on screen.</p><span class="eyebrow">View</span><div class="tipmode seg" role="group" aria-label="View">${[[0,'Standard'],[1,'Calm']].map(([k,l])=>`<button type="button" data-view="${k}" aria-pressed="${!!VIEW.calm===!!k}">${l}</button>`).join('')}</div><p class="small muted">Calm: bigger text, nothing moving, fewer numbers, and a buy or sell sign on every good.</p><p class="small" style="margin-top:10px"><a href="https://playforkline.com/about/" target="_blank" rel="noopener">How to play</a> (players, parents, teachers) · <a href="https://playforkline.com/">Forkline home</a></p><p class="small" style="margin-top:10px">Played a mission? <a href="https://playforkline.com/report/?b=v25.14" target="_blank" rel="noopener">Send a tester report</a> (about 5 minutes, no names).</p>`,
+    body:`<p>Your mission is saved. Going to the main menu does not end it: tap <b>Continue mission</b> there to pick up here.</p><span class="eyebrow">Tips</span><div class="tipmode seg" role="group" aria-label="Tips">${[['guided','Guided'],['light','Light'],['off','Off']].map(([k,l])=>`<button type="button" data-tm="${k}" aria-pressed="${TIPS.mode===k}">${l}</button>`).join('')}</div><p class="small muted">Guided teaches as you go. Light shows only celebrations and reminders. <button class="linkbtn" type="button" id="tip-reset">Reset tips</button></p><span class="eyebrow">Sound</span><div class="tipmode seg" role="group" aria-label="Sound">${[[1,'On'],[0,'Off']].map(([k,l])=>`<button type="button" data-snd="${k}" aria-pressed="${!!SND.on===!!k}">${l}</button>`).join('')}</div><label class="small muted sndvol" for="snd-vol">Volume <input type="range" id="snd-vol" min="0.1" max="1" step="0.1" value="${SND.vol}" ${SND.on?'':'disabled'}></label><p class="small muted">Sounds mark trades, travel and events. Everything they tell you is also on screen.</p><span class="eyebrow">View</span><div class="tipmode seg" role="group" aria-label="View">${[[0,'Standard'],[1,'Calm']].map(([k,l])=>`<button type="button" data-view="${k}" aria-pressed="${!!VIEW.calm===!!k}">${l}</button>`).join('')}</div><p class="small muted">Calm: bigger text, nothing moving, fewer numbers, and a buy or sell sign on every good.</p><p class="small" style="margin-top:10px"><a href="https://playforkline.com/about/" target="_blank" rel="noopener">How to play</a> (players, parents, teachers) · <a href="https://playforkline.com/">Forkline home</a></p><p class="small" style="margin-top:10px">Played a mission? <a href="https://playforkline.com/report/?b=v25.15" target="_blank" rel="noopener">Send a tester report</a> (about 5 minutes, no names).</p>`,
     wire:sh=>{sh.querySelectorAll('[data-tm]').forEach(b=>b.addEventListener('click',()=>{setTipMode(b.dataset.tm);openMenu();}));sh.querySelector('#tip-reset').addEventListener('click',()=>{resetTips();openMenu();});sh.querySelectorAll('[data-snd]').forEach(b=>b.addEventListener('click',()=>{SND.on=b.dataset.snd==='1';sndSave();openMenu();}));sh.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{VIEW.calm=b.dataset.view==='1';viewSave();viewApply();openMenu();}));const v=sh.querySelector('#snd-vol');v.addEventListener('change',()=>{SND.vol=+v.value;sndSave();sfx('trade_sell_profit');});},
     actions:[{label:'Resume',fn:()=>{closeSheet();render();}},{label:'Upgrades',kind:'ghost',fn:()=>{closeSheet();openUpgrades();}},{label:'Codex',kind:'ghost',fn:()=>{closeSheet();page('codex');}},{label:'Main menu',kind:'ghost',fn:()=>{closeSheet();go('home');}}]});}
 function renderMarket(){
@@ -1607,7 +1607,7 @@ function codexHTML(){
     <li><b>Flooding a market.</b> Selling a lot of one good at one stop lowers the price that stop pays for it: selling a stop's whole daily stock cuts its price about ${Math.round(IMP.k*100)}%, and the cut never passes ${Math.round(IMP.max*100)}%. The price recovers ${Math.round(IMP.rec*100)} points a day, so a full flood is back to normal in about ${Math.ceil(IMP.max/IMP.rec)} days. Real markets work the same way: sell a lot at once and buyers pay less. Spread big sales across stops, or wait. Not in the Beginner mission.</li>
     <li><b>Data centers in orbit.</b> A data center is a building full of computers that other people pay to use. Halyard put one at LEO because sunlight there is free power all day. The hard part is heat: in a vacuum there is no air to carry warmth away, so every rack needs big radiator panels, and that takes metal. Compute blocks are made at LEO and wanted where the survey teams are. Whether a town, or a station, wants a data center comes down to one question: what does it pay, and what does it use? <span class="small">Sources: NASA, Thermal control of spacecraft (radiators); ESA, Space-based solar power overview; IEA, Data centres and energy demand.</span></li>
     <li><b>KESTREL learns your route.</b> Fly the same pair of stops ${LANE.legs} times in a row and Tallis Freight's probe may reach the far stop before you and dump your most valuable cargo there, ${Math.round(LANE.cut*100)}% off. The log says when it happens. Vary your routes, or carry goods it cannot guess. Not in the Beginner mission.</li>
-    <li><b>Travel is free; time is not.</b> Halyard's service contract covers your refuelling at every stop. What a trip costs is days: interest keeps growing, markets keep moving and contracts keep their deadlines. Star trips take 2–7 days.</li>
+    <li><b>Freight runs in-system;</b> passengers and your own cargo go to the stars.</li><li><b>Travel is free; time is not.</b> Halyard's service contract covers your refuelling at every stop. What a trip costs is days: interest keeps growing, markets keep moving and contracts keep their deadlines. Star trips take 2–7 days.</li>
     <li><b>All prices are in dollars.</b> The three blocs run their own stations, banks and inspectors, but trade settles in dollars on the common clock. Spread 0.5% in-system, 3% at the stars.</li>
     <li><b>Best trades</b> shows each trade's profit after spreads, ranked by profit per day of travel.</li>
     <li><b>Supply contracts</b> haul a shipper's cargo, already paid for. They pay a distance fee that grows with Δv, plus a fee per tonne, 40% up front. Carry up to ${FREIGHT_MAX} at once alongside your own cargo. Undelivered contracts lapse after 5 days and the advance becomes debt.</li>
