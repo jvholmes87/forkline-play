@@ -2,22 +2,23 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 /* Layout: one-screen phone app. Each menu is its own full-height screen (header / scrolling body / action footer); trade, move, route and hazards open as bottom sheets. Deliberately single dark theme. */
 :root{
   color-scheme:dark;
   --void:#0a1322; --deep:#070d18; --panel:#101c30; --panel2:#16253e; --line:#25385a;
   --ink:#ece6d8; --muted:#95a2b6; --amber:#f2a93b; --amber-ink:#1d1405;
-  --ice:#86c9ea; --good:#4ecdc4; --bad:#f2705f; --sheet:#2a1410;
+  --ice:#c9d1dc; --good:#4ecdc4; --bad:#f2705f; --sheet:#2a1410;
   --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
   --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-mono:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%;background:var(--deep);color:var(--ink)}
 body{margin:0;font:15px/1.45 var(--f-body);overflow:hidden}
+body,body *{font-variant-numeric:tabular-nums!important}
 /* calm view (v25.8, ACT-092): bigger text, no motion, fewer numbers, buy/sell cues */
 body.calm{font-size:17px}.calm .small{font-size:15px}.calm .nm small{font-size:13px}.calm .eyebrow{font-size:12px}.calm .good .px b{font-size:18px}.calm .nm b{font-size:17px}
 body.calm *{transition:none!important;animation:none!important}.calm .ticker,.calm .mk-sub .muted,.calm .mk-sub .rep{display:none!important}
@@ -39,7 +40,7 @@ a{color:var(--ice)}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)} .small{font-size:13px} p{margin:0}
 .up{color:var(--good)} .dn{color:var(--bad)} .warn{color:var(--amber)}
-.eyebrow{font:500 10.5px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.eyebrow{font:500 10.5px/1.3 var(--f-mono);color:var(--muted)}
 h1,h2,h3{font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0;line-height:1;text-wrap:balance}
 
 #app{height:100%;max-width:560px;margin:0 auto;background:var(--void);position:relative;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
@@ -72,7 +73,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:800;text-transform:uppercase;l
 .kv{display:grid;grid-template-columns:1fr auto;gap:5px 14px;font-size:14px;margin:0}
 .kv dt{color:var(--muted);white-space:nowrap} .kv dd{margin:0;text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:10px}
-.tag{font:500 10px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 6px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag{font:500 10px/1 var(--f-mono);padding:4px 6px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 
 /* home */
 .home-body{align-content:center;gap:20px}
@@ -84,7 +85,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:800;text-transform:uppercase;l
 .ticker-track{display:inline-block;animation:tick 40s linear infinite;font:500 13px var(--f-mono)}
 .ticker-track span{margin-right:26px}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.daily{border-left:4px solid var(--ice)}
+.daily{border:1px solid var(--line)}
 .daily h2{font-size:30px}
 .daily .row{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:4px;overflow:hidden}
@@ -94,7 +95,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:800;text-transform:uppercase;l
 .continue small{font:500 12px var(--f-mono);color:var(--muted);letter-spacing:.04em;text-transform:none}
 
 /* market */
-.mk-head{background:var(--panel);border-bottom:1px solid var(--line);display:grid;gap:4px;padding-block:6px 10px;border-left:5px solid var(--amber)}
+.mk-head{background:var(--panel);border-bottom:1px solid var(--line);display:grid;gap:4px;padding-block:6px 10px;border:1px solid var(--line)}
 .mk-top{display:flex;justify-content:space-between;align-items:start;gap:10px}
 .mk-top h2{font-size:clamp(24px,7vw,34px)}
 .mk-day{text-align:right;display:grid;gap:2px}
@@ -102,7 +103,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:800;text-transform:uppercase;l
 .cash{font:800 clamp(30px,9vw,40px)/1 var(--f-display);letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .mk-sub{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 12.5px/1.3 var(--f-mono)}
 .note{color:var(--bad)} .note.ok{color:var(--good)}
-.news{border-left:3px solid var(--amber);padding:4px 0 4px 10px;font-size:13px}.news.dn{border-color:var(--ice)}
+.news{border:1px solid var(--line);padding:4px 0 4px 10px;font-size:13px}.news.dn{border-color:var(--ice)}
 .heads{list-style:none;margin:0;padding:0;display:grid;gap:8px}.heads li{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:14px}.heads li>b{font-family:var(--f-mono)}.heads li.up>b{color:var(--good)}.heads li.dn>b{color:var(--ice)}.heads li.rumor{color:var(--muted)}
 .goods{list-style:none;margin:0;padding:0}
 .good{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;appearance:none}
@@ -115,8 +116,8 @@ h1,h2,h3{font-family:var(--f-display);font-weight:800;text-transform:uppercase;l
 .rate{margin:10px 12px 4px;padding:12px 14px;border:1px solid var(--amber);border-radius:12px;background:#13233b;display:grid;gap:8px}
 .rate p{margin:0;font-size:15px}.rate .stars{display:flex;gap:6px}.rate .star{flex:1;min-height:44px;font-size:24px;line-height:1;background:#0b1424;color:var(--amber);border:1px solid var(--line);border-radius:10px;cursor:pointer}
 .rate .star:hover,.rate .star:focus-visible{border-color:var(--amber)}.rate .ends{display:flex;justify-content:space-between;font:400 11px var(--f-mono);color:var(--muted)}.rate .rate-skip{justify-self:end;min-height:34px;padding:0 12px}
-.ask{margin-top:12px;padding:12px 14px;border-left:3px solid var(--amber);background:#13233b;border-radius:8px;font-size:15px}
-.coach-bub{position:absolute;right:14px;z-index:16;display:flex;align-items:center;gap:6px;min-height:48px;padding:0 16px 0 12px;border-radius:999px;background:#13233b;border:1px solid var(--amber);color:var(--amber);font:600 13px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:pointer}
+.ask{margin-top:12px;padding:12px 14px;border:1px solid var(--line);background:#13233b;border-radius:8px;font-size:15px}
+.coach-bub{position:absolute;right:14px;z-index:16;display:flex;align-items:center;gap:6px;min-height:48px;padding:0 16px 0 12px;border-radius:999px;background:#13233b;border:1px solid var(--amber);color:var(--amber);font:600 13px var(--f-mono);box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:pointer}
 .coach-bub:focus-visible{outline:2px solid var(--amber);outline-offset:2px}.coach-bub[hidden]{display:none}
 .tip .why{display:block;margin-top:4px;font:500 12px/1.4 var(--f-mono);color:var(--muted)}
 .good .px{text-align:right;display:grid;gap:1px}
@@ -149,7 +150,7 @@ input[type=number]{background:var(--deep);border:1px solid var(--line);border-ra
 
 /* move list as a transit line */
 .line{list-style:none;margin:0;padding:0;position:relative}
-.line h4{margin:10px 0 4px 40px;font:500 10.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.line h4{margin:10px 0 4px 40px;font:500 10.5px var(--f-mono);color:var(--muted)}
 .stop{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;background:none;border:0;padding:8px 0;cursor:pointer;text-align:left;position:relative;appearance:none}
 .stop::before{content:"";position:absolute;left:13px;top:0;bottom:0;width:5px;background:var(--good)}
 .stop.star::before{background:var(--ice)}
@@ -169,7 +170,7 @@ input[type=number]{background:var(--deep);border:1px solid var(--line);border-ra
 .toggle button[aria-pressed="true"]{background:var(--amber);color:var(--amber-ink)}
 /* v25.11: Move > Compare (ACT-123) */
 .toggle{grid-auto-columns:auto;min-width:max-content;flex-shrink:0}.toggle button{padding:6px 8px}@media (max-width:360px){.toggle button{padding:6px 6px;font-size:11px}}
-.cmp-lbl{font:500 10.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.cmp-lbl{font:500 10.5px var(--f-mono);color:var(--muted);margin:0 0 6px}
 .cmp-chips{display:flex;gap:6px;margin:0 0 10px;padding:0 0 4px;overflow-x:auto;scrollbar-width:none;flex:0 0 auto;min-height:48px}.cmp-chips::-webkit-scrollbar{display:none}
 .cmp-chip{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;min-height:40px;font:700 13px var(--f-body);cursor:pointer;white-space:nowrap;flex:0 0 auto}
 .cmp-chip[aria-pressed="true"]{border-color:var(--amber);background:rgba(242,169,59,.14)}
@@ -179,10 +180,10 @@ input[type=number]{background:var(--deep);border:1px solid var(--line);border-ra
 .cmp-row.best{border:1px solid var(--amber);border-radius:8px;background:rgba(242,169,59,.10);padding:10px 8px}
 .cmp-row.off{opacity:.55}
 .cmp-nm{grid-area:nm;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}.cmp-nm b{font-size:17px}.cmp-nm b.st{color:var(--ice)}
-.cmp-tag{font:600 10px var(--f-mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:var(--amber);color:var(--amber-ink);border-radius:3px;padding:2px 5px}
+.cmp-tag{font:600 10px var(--f-mono);font-style:normal;background:var(--amber);color:var(--amber-ink);border-radius:3px;padding:2px 5px}
 .cmp-want{font:500 11px var(--f-mono);font-style:normal;color:var(--amber)}
 /* v25.12: price impact tag (ACT-150) */
-.imp-tag{font:600 10px var(--f-mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--bad);border:1px solid var(--bad);border-radius:3px;padding:1px 4px;white-space:nowrap}
+.imp-tag{font:600 10px var(--f-mono);font-style:normal;color:var(--bad);border:1px solid var(--bad);border-radius:3px;padding:1px 4px;white-space:nowrap}
 td .imp-tag{margin-left:6px}
 .cmp-days{grid-area:days;font:500 12px var(--f-mono);color:var(--muted);text-align:right;align-self:center}
 .cmp-px{grid-area:px;font:500 12.5px var(--f-mono);color:#c9b9a8}
@@ -205,7 +206,7 @@ td .imp-tag{margin-left:6px}
 table{border-collapse:collapse;width:100%}
 th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 .sheet th,.sheet td{border-color:rgba(242,169,59,.18)}
-th{font:500 10px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+th{font:500 10px/1.2 var(--f-mono);color:var(--muted)}
 td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
 .sub{display:block;font-size:11.5px;color:var(--muted)}
 tr.pick{cursor:pointer} tr.pick:hover td{background:var(--panel2)}
@@ -244,7 +245,7 @@ tr.pick{cursor:pointer} tr.pick:hover td{background:var(--panel2)}
 .standing .here span:first-child{color:var(--amber)}
 .tip{position:absolute;left:12px;right:12px;z-index:15;background:#13233b;border:1px solid var(--ice);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:30px 1fr;gap:4px 10px;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:tipin .25s ease-out}
 .tip .ic{font-size:22px;line-height:1.2;grid-row:span 2}.tip p{margin:0;font-size:15px;line-height:1.4;color:var(--ink)}
-.tip .kind{font:500 10.5px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ice)}
+.tip .kind{font:500 10.5px/1 var(--f-mono);color:var(--ice)}
 .tip.discover{border-color:var(--amber)}.tip.discover .kind{color:var(--amber)}.tip.nudge{border-color:var(--good)}.tip.nudge .kind{color:var(--good)}
 .tip .tb{grid-column:2;display:flex;gap:8px;margin-top:6px}.tip .tb button{min-height:44px;padding:0 14px}
 @keyframes tipin{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
@@ -277,19 +278,19 @@ tr.pick{cursor:pointer} tr.pick:hover td{background:var(--panel2)}
   #app{z-index:1}
   #bgmap{display:block;position:fixed;inset:0;width:100vw;height:100vh;z-index:0}
   #bglabels{display:block;position:fixed;inset:0;z-index:0;pointer-events:none}
-  #bghint{display:block;position:fixed;left:18px;bottom:14px;z-index:0;font:500 10.5px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+  #bghint{display:block;position:fixed;left:18px;bottom:14px;z-index:0;font:500 10.5px/1.4 var(--f-mono);color:var(--muted);pointer-events:none}
 }
-.bgl{position:absolute;left:0;top:0;background:none;border:0;padding:3px 6px;margin:0;font:500 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#95a2b6;white-space:nowrap;pointer-events:auto;cursor:pointer;border-radius:3px}
+.bgl{position:absolute;left:0;top:0;background:none;border:0;padding:3px 6px;margin:0;font:500 10.5px/1 var(--f-mono);color:#95a2b6;white-space:nowrap;pointer-events:auto;cursor:pointer;border-radius:3px}
 .bgl:hover,.bgl:focus-visible{color:var(--ink);background:rgba(16,28,48,.85)}
 .bgl.here{color:var(--good)} .bgl.sel{color:var(--amber)} .bgl.ref{color:var(--muted);pointer-events:none;cursor:default}
-.bgcap{position:absolute;bottom:40px;transform:translateX(-50%);font:500 10.5px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;pointer-events:none}
+.bgcap{position:absolute;bottom:40px;transform:translateX(-50%);font:500 10.5px/1.4 var(--f-mono);color:var(--muted);white-space:nowrap;pointer-events:none}
 
 </style>
 </head>
 <body>
 
 <div id="app">
-  <section class="screen" id="scr-home"><div class="body pad"><section id="about-forkline" class="card about" aria-labelledby="about-h"><h2 id="about-h">About Forkline</h2><p>Forkline is a free, turn-based space trading game for phone and PC, with no download and no signup. You run a freight probe across ten stops from the Moon to Tau Ceti: buy goods where they are made, sell them where they are wanted, and pay off your loan before the interest grows.</p><p>Shortages, gluts, freight and passenger contracts, and light-lag prices from the stars keep every mission different. Built to an E for Everyone standard. <a href="https://playforkline.com/">Updates and news</a> · A Songtan Labs game.</p></section></div></section>
+  <section class="screen" id="scr-home"><div class="body pad"><section id="about-forkline" class="card about" aria-labelledby="about-h"><h2 id="about-h">About Forkline</h2><p>Forkline is a free, turn-based space trading game for phone and PC, with no download and no signup. You run a freight probe across ten stops from the Moon to Tau Ceti: buy goods where they are made, sell them where they are wanted, and pay off your loan before the interest grows.</p><p>Shortages, gluts, freight and passenger contracts, and light-lag prices from the stars keep every mission different. Built to an E for Everyone standard. <a href="https://playforkline.com/">Updates and news</a>. A Songtan Labs game.</p></section></div></section>
   <section class="screen" id="scr-market" hidden></section>
   <section class="screen" id="scr-page" hidden></section>
   <div class="tip" id="tip" hidden role="status" aria-live="polite"></div>
@@ -313,7 +314,7 @@ const isBeginner = () => !!(S && S.mode === 'beginner');
 const activeGoods = () => GOODS.filter(g => !g.flag || !!(S && S.rules && S.rules[g.flag]));   // v25.13: flagged goods exist only in missions whose rules turn them on
 const goodsFor = () => isBeginner() ? GOODS.filter(g => BEGIN.goods.includes(g.id)) : activeGoods();
 // v25.9.1 end flow (ACT-117): auto end at the last possible move, clarity rating at 75%, report ask at the end.
-const ASK_KEY = 'forkline-ask-v1', ASK_BUILD = 'v25.16', REPORT_URL = /(^|\.)playforkline\.com$/.test(location.hostname) ? '/report/' : 'https://playforkline.com/report/';
+const ASK_KEY = 'forkline-ask-v1', ASK_BUILD = 'v25.17', REPORT_URL = /(^|\.)playforkline\.com$/.test(location.hostname) ? '/report/' : 'https://playforkline.com/report/';
 function askState(){try{return JSON.parse(localStorage.getItem(ASK_KEY)||'{}')||{};}catch(e){return {};}}
 function askSave(o){try{localStorage.setItem(ASK_KEY,JSON.stringify(o));}catch(e){}}
 try{if(/[?&]resetask\b/.test(location.search))localStorage.removeItem(ASK_KEY);}catch(e){}
@@ -371,7 +372,7 @@ function goalHTML(){if(!S||S.over)return '';const g=goalInfo(),done=net()>=g.t,p
 const halyardNames=()=>HALYARD_STOPS().map(s=>short(s.name)).join(', ').replace(/, ([^,]*)$/,' or $1');
 function nearestHalyard(){let b=null;for(const s of HALYARD_STOPS()){if(s.id===S.loc)continue;const p=plan(s.id);if(!p.ok)continue;if(!b||p.days<b.days)b={id:s.id,days:p.days};}return b;}
 function missionSheet(){const g=goalInfo(),beg=isBeginner();
-  openSheet({eyebrow:beg?`Beginner mission · ${S.total} days`:`${S.mode==='daily'?'Daily mission':'Free mission'} · ${S.total} days`,title:'Your mission',
+  openSheet({eyebrow:beg?`Beginner mission, ${S.total} days`:`${S.mode==='daily'?'Daily mission':'Free mission'}, ${S.total} days`,title:'Your mission',
     body:`<ul class="mission">
       <li><span class="hi" aria-hidden="true">🎯</span><span><b>${beg?`Grow your fund from ${usd(fund0())} to ${usd(BEGIN.goal)} in ${S.total} days`:g.t>0?`Beat your best fund on this length: ${usd(g.t)}`:'Get your fund above $0, then grow it'}</b><small>Your ${gl('fund','fund')} is your cash minus your debt. It is your score. Now: ${usd(S.cash)} cash − ${usd(S.debt)} debt${cargoCost()?` + ${usd(cargoCost())} cargo`:''}${savUSD()||loansUSD()||fleetValue()?', plus savings and forks, minus loans':''} = ${usd(net()+cargoCost())}. Cargo you hold counts at what you paid until you sell it.</small></span></li>
       <li><span class="hi" aria-hidden="true">🔁</span><span><b>Buy cheap, fly, sell for more</b><small>Buy goods where they are made (cheap), fly to a stop that wants them, and sell. What you sell for minus what you paid is your profit.</small></span></li>
@@ -382,7 +383,7 @@ function missionSheet(){const g=goalInfo(),beg=isBeginner();
 function openDebt(){const n=S.debt>0&&!canRepayDebt()?nearestHalyard():null;
   openSheet({eyebrow:'Owed to Halyard',title:S.debt>0?'Your debt':'Debt cleared',
     body:S.debt>0?`<p>${GLOSS.debt[1]}</p><dl class="kv"><dt>You owe</dt><dd>${usd(S.debt)}</dd><dt>It grows</dt><dd>about ${usd(S.debt*DEBT_RATE)} a day</dd><dt>Pay at</dt><dd>${halyardNames()}</dd></dl>${canRepayDebt()?'<p class="small">You are at a Halyard stop: you can repay here.</p>':n?`<p class="small">Nearest Halyard stop: <b>${short(ST(n.id).name)}</b>, ${n.days} ${n.days>1?'days':'day'} away.</p>`:'<p class="small">No Halyard stop is in reach from here.</p>'}`:'<p>You owe Halyard nothing. Everything you earn now goes into your fund.</p>',
-    actions:[...(S.debt>0&&canRepayDebt()?[{label:'Repay now',fn:()=>{closeSheet();page('port');}}]:n?[{label:`Set course · ${short(ST(n.id).name)}`,fn:()=>{closeSheet();openRoute(n.id);}}]:[]),{label:'Close',kind:'ghost',fn:()=>{closeSheet();render();}}]});}
+    actions:[...(S.debt>0&&canRepayDebt()?[{label:'Repay now',fn:()=>{closeSheet();page('port');}}]:n?[{label:`Set course to ${short(ST(n.id).name)}`,fn:()=>{closeSheet();openRoute(n.id);}}]:[]),{label:'Close',kind:'ghost',fn:()=>{closeSheet();render();}}]});}
 function rcAdd(id,k,q,v,pl){S.rc=S.rc||{};const r=S.rc[id]=S.rc[id]||{bq:0,bc:0,sq:0,sv:0,pl:0};if(k==='b'){r.bq+=q;r.bc+=v;}else{r.sq+=q;r.sv+=v;r.pl+=pl;}}
 function recapHTML(score,reason){const rc=S.rc||{},ids=Object.keys(rc).filter(k=>rc[k].bq||rc[k].sq),beg=isBeginner();
   const tot=ids.reduce((a,k)=>a+rc[k].pl,0),M=v=>`${v<0?'−':'+'}${usd(Math.abs(v))}`;
@@ -413,33 +414,33 @@ const GOODS = [
 ];
 
 const STATIONS = [
-  { id: 'leo', name: 'LEO Exchange', place: 'Low Earth orbit · 400 km', bloc: 'USD', sys: 'sol', km: 6771, ang: 200,
+  { id: 'leo', name: 'LEO Exchange', place: 'Low Earth orbit, 400 km', bloc: 'USD', sys: 'sol', km: 6771, ang: 200,
     make: ['elec', 'leu', 'food', 'comp'], want: ['he3', 'pgm', 'samp', 'water'], svc: ['bank', 'shipyard', 'repair'],
     px: { water: [900, 1700], prop: [900, 1600], he3: [18e6, 24e6], pgm: [60000, 75000], samp: [12e6, 30e6], elec: [8000, 15000], leu: [6000, 12000], food: [3500, 5000] } },
   { id: 'gw', name: 'Gateway Depot', place: 'Near-rectilinear halo orbit', bloc: 'EUR', sys: 'sol', km: 2.5e5, ang: 300,
     make: [], want: ['water', 'metal', 'nitro'], svc: ['bank', 'insurance', 'repair'],
     px: { water: [500, 900], prop: [350, 600], metal: [1500, 2600] } },
-  { id: 'art', name: 'Artemis Base', place: 'Shackleton rim · lunar south pole', bloc: 'USD', sys: 'sol', km: 3.84e5, ang: 345,
+  { id: 'art', name: 'Artemis Base', place: 'Shackleton rim, lunar south pole', bloc: 'USD', sys: 'sol', km: 3.84e5, ang: 345,
     make: ['water'], want: ['elec', 'nitro', 'food', 'leu'], svc: [],
     px: { water: [200, 400], prop: [180, 350] } },
-  { id: 'ilrs', name: 'ILRS Station', place: 'Lunar south pole · China-led', bloc: 'CNY', sys: 'sol', km: 3.84e5, ang: 15,
+  { id: 'ilrs', name: 'ILRS Station', place: 'Lunar south pole, China-led', bloc: 'CNY', sys: 'sol', km: 3.84e5, ang: 15,
     make: ['he3', 'metal'], want: ['elec', 'nitro', 'food'], svc: ['bank'],
     px: { he3: [9e6, 14e6], metal: [150, 600] } },
-  { id: 'mars', name: 'Utopia Base', place: 'Utopia Planitia · Mars surface', bloc: 'CNY', sys: 'sol', km: 2.25e8, ang: 70,
+  { id: 'mars', name: 'Utopia Base', place: 'Utopia Planitia, Mars surface', bloc: 'CNY', sys: 'sol', km: 2.25e8, ang: 70,
     make: ['food', 'nitro'], want: ['elec', 'leu', 'pgm', 'comp'], svc: ['yard', 'repair'] },
-  { id: 'ceres', name: 'Ceres Station', place: 'Occator crater · Ceres', bloc: 'EUR', sys: 'sol', km: 4.1e8, ang: 98,
+  { id: 'ceres', name: 'Ceres Station', place: 'Occator crater, Ceres', bloc: 'EUR', sys: 'sol', km: 4.1e8, ang: 98,
     make: ['water', 'nitro'], want: ['food', 'elec', 'leu'], svc: ['warehouse'],
     px: { water: [100, 250], nitro: [300, 900] } },
-  { id: 'psy', name: 'Psyche Works', place: '16 Psyche · metal asteroid', bloc: 'USD', sys: 'sol', km: 4.4e8, ang: 130,
+  { id: 'psy', name: 'Psyche Works', place: '16 Psyche, metal asteroid', bloc: 'USD', sys: 'sol', km: 4.4e8, ang: 130,
     make: ['pgm', 'metal'], want: ['food', 'water', 'elec'], svc: ['foundry'],
     px: { pgm: [45000, 55000] } },
-  { id: 'prox', name: 'Proxima b Outpost', place: 'Proxima Centauri · 4.24 ly', bloc: 'USD', sys: 'star', pos: [-1.55, -1.18, -3.77], ang: 217,
+  { id: 'prox', name: 'Proxima b Outpost', place: 'Proxima Centauri, 4.24 ly', bloc: 'USD', sys: 'star', pos: [-1.55, -1.18, -3.77], ang: 217,
     make: ['samp'], want: ['he3', 'elec', 'leu', 'food', 'comp'], svc: ['repair'],
     px: { he3: [26e6, 34e6], elec: [50000, 80000], leu: [35000, 55000], food: [6000, 8500], samp: [3e6, 9e6] } },
-  { id: 'barn', name: 'Barnard b Station', place: "Barnard's Star · 5.96 ly", bloc: 'CNY', sys: 'star', pos: [-0.06, -5.94, 0.49], ang: 269,
+  { id: 'barn', name: 'Barnard b Station', place: "Barnard's Star, 5.96 ly", bloc: 'CNY', sys: 'star', pos: [-0.06, -5.94, 0.49], ang: 269,
     make: ['samp', 'pgm'], want: ['he3', 'elec', 'food', 'comp'], svc: [],
     px: { he3: [27e6, 35e6], elec: [55000, 85000], food: [6500, 9000], samp: [4e6, 11e6], pgm: [48000, 58000] } },
-  { id: 'tau', name: 'Tau Ceti Survey', place: 'Tau Ceti · 11.9 ly', bloc: 'EUR', sys: 'star', pos: [10.27, 5.01, -3.26], ang: 26,
+  { id: 'tau', name: 'Tau Ceti Survey', place: 'Tau Ceti, 11.9 ly', bloc: 'EUR', sys: 'star', pos: [10.27, 5.01, -3.26], ang: 26,
     make: ['samp'], want: ['he3', 'elec', 'leu', 'comp'], svc: [],
     px: { he3: [29e6, 36e6], elec: [60000, 90000], leu: [40000, 60000], samp: [5e6, 14e6] } }
 ];
@@ -644,7 +645,7 @@ const usd=x=>money(x,'$');
 const qfmt=q=>Number.isInteger(q)?String(q):q.toFixed(1);
 const amt=(q,g)=>g.unit==='t'?`${qfmt(q)} t`:g.unit==='crate'?`${qfmt(q)} crate${q===1?'':'s'}`:g.unit==='kg'?`${qfmt(q)} kg`:`${(q*.1).toFixed(1)} kg`;
 const tons=t=>t.toFixed(t<10?1:0)+' t';
-const LOT={t:'per tonne','crate':'per crate · 100 kg','kg':'per kg','100 g':'per 100 g'};
+const LOT={t:'per tonne','crate':'per crate, 100 kg','kg':'per kg','100 g':'per 100 g'};
 const SVC={bank:'Bank',shipyard:'Shipyard',repair:'Repair',insurance:'Insurance',yard:'Hull yard',warehouse:'Warehouse',foundry:'Foundry'};
 const SVC_GATED=['bank','insurance','warehouse','foundry'];   // v25.6: these open after act 1 (ACT-051)
 const svcList=st=>st.svc.filter(k=>!SVC_GATED.includes(k)||svcOpen());
@@ -737,7 +738,7 @@ function checkActs(){if(!S||S.over||!S.acts)return;
   for(const a of ACTS){if(!S.acts.includes(a.id)&&a.check()){S.acts.push(a.id);S.actQueue.push(a.id);log(`Act complete: ${a.name}.`,'good');sfx('milestone');}}}
 function showActIfAny(){if(!S||!S.actQueue||!S.actQueue.length||sheetSpec||S.event||S.over||ui.screen!=='market')return;
   const id=S.actQueue.shift(),a=ACTS.find(x=>x.id===id);if(!a)return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
-  openSheet({eyebrow:`${a.icon} Act complete · ${S.acts.length} of ${ACTS.length}`,title:a.name,body:`<p>${glossify(a.text)}</p>${a.id==='margin'?unlockHTML():''}`,actions:[{label:'Continue',fn:()=>{closeSheet();render();}}]});}
+  openSheet({eyebrow:`${a.icon} Act complete, ${S.acts.length} of ${ACTS.length}`,title:a.name,body:`<p>${glossify(a.text)}</p>${a.id==='margin'?unlockHTML():''}`,actions:[{label:'Continue',fn:()=>{closeSheet();render();}}]});}
 
 /* ---------- headlines (v22) ---------- */
 // What the probe knows today: events under way (star news arrives light-lag late) and rumors of what's coming.
@@ -747,7 +748,7 @@ function headlines(){if(!S)return [];const out=[];
     else if(e.rumor&&seen>=e.rumorDay&&seen<e.from)out.push({key:e.id+'?',type:'rumor',e,lag,text:'Rumor: '+e.rumor});}
   return out.sort((a,b)=>(a.type==='now'?0:1)-(b.type==='now'?0:1));}
 const evTag=id=>{const h=headlines().find(x=>x.type==='now'&&x.e.stop===id);return h?`<span class="${h.e.up?'up':'dn'}">${h.e.up?'▲':'▼'} ${G(h.e.g).name.split(' ')[0].toLowerCase()}</span>`:'';};
-function newsHTML(list){return list.length?`<ul class="heads">${list.map(h=>`<li class="${h.type==='rumor'?'rumor':h.e.up?'up':'dn'}"><b>${h.type==='rumor'?'?':h.e.up?'▲':'▼'}</b><span>${h.text}${h.type==='now'?`<span class="sub">${G(h.e.g).name} ×${h.e.m.toFixed(h.e.m<1?2:1)} at ${short(ST(h.e.stop).name)} · ${h.left>0?`${h.left+1} days left`:'last day'}${h.lag?` · report ${h.lag}d old`:''}</span>`:`<span class="sub">${short(ST(h.e.stop).name)}${h.lag?` · report ${h.lag}d old`:''} · not confirmed</span>`}</span></li>`).join('')}</ul>`:'<p class="empty">No headlines today.</p>';}
+function newsHTML(list){return list.length?`<ul class="heads">${list.map(h=>`<li class="${h.type==='rumor'?'rumor':h.e.up?'up':'dn'}"><b>${h.type==='rumor'?'?':h.e.up?'▲':'▼'}</b><span>${h.text}${h.type==='now'?`<span class="sub">${G(h.e.g).name} ×${h.e.m.toFixed(h.e.m<1?2:1)} at ${short(ST(h.e.stop).name)}, ${h.left>0?`${h.left+1} days left`:'last day'}${h.lag?`, report ${h.lag}d old`:''}</span>`:`<span class="sub">${short(ST(h.e.stop).name)}${h.lag?`, report ${h.lag}d old`:''}, not confirmed</span>`}</span></li>`).join('')}</ul>`:'<p class="empty">No headlines today.</p>';}
 function logNews(){S.seenEv=S.seenEv||[];for(const h of headlines()){if(S.seenEv.includes(h.key))continue;S.seenEv.push(h.key);log(h.type==='now'?`News: ${h.text}.`:`News: ${h.text}.`,h.type==='now'?(h.e.up?'good':''):'');}}
 
 /* ---------- tester credits (v25.2) ---------- */
@@ -919,7 +920,7 @@ function guideSave(){try{localStorage.setItem(GUIDE_KEY,JSON.stringify(GUIDE));}
 function guideOn(){return !!(GUIDE&&S&&GUIDE.seed===S.seed&&GUIDE.step&&GUIDE.step!=='done'&&!S.over);}
 function guidePick(){const all=bestTrades(),near=all.filter(x=>!isInterstellar(S.loc,x.d)).sort((a,b)=>b.net-a.net),b=near[0]||all[0];return b?{g:b.g,d:b.d,est:b.net}:null;}   // the biggest one-hop profit
 function howToPlay(){
-  openSheet({eyebrow:'How to play · 3 steps',title:'Your job',
+  openSheet({eyebrow:'How to play, 3 steps',title:'Your job',
     body:`<ol class="howto"><li><span class="hi" aria-hidden="true">🟢</span><span><b>Buy where it's made</b><small>Green prices are cheap here.</small></span></li>
       <li><span class="hi" aria-hidden="true">🚀</span><span><b>Fly to a stop that wants it</b><small>Tap Move. Trips take days.</small></span></li>
       <li><span class="hi" aria-hidden="true">🟠</span><span><b>Sell where it's wanted</b><small>Orange prices pay more. Keep the difference.</small></span></li></ol>
@@ -972,7 +973,7 @@ function guideText(){if(GUIDE.step==='pay')return ['','💸','You have the cash 
   return ['3','🟠',`Tap <b>${g}</b>, then <b>All</b> to sell it here for more.`];}
 function showGuide(){const [n,ic,txt0]=guideText(),why=guideWhy(),txt=txt0+(why?`<small class="why">${why}</small>`:''),el=$('#tip'),f=$('#scr-market .foot');el.style.bottom=((f?f.offsetHeight:0)+10)+'px';
   el.dataset.id='guide-'+GUIDE.step;el.className='tip guide';
-  el.innerHTML=`<span class="ic" aria-hidden="true">${ic}</span><span class="kind">${isBeginner()?(n?`Next move · step ${n} of 3`:'Next move'):`First trade · step ${n} of 3`}</span><p>${GUIDE.re?'<small class="why">Plan updated to fit your last move.</small>':''}${txt}</p><div class="tb">${GUIDE.step==='pay'?'<button class="btn ghost" type="button" id="guide-nopay">Not now</button>':''}<button class="btn ghost" type="button" id="guide-skip">${isBeginner()?'Hide coach':'Skip guide'}</button></div>`;
+  el.innerHTML=`<span class="ic" aria-hidden="true">${ic}</span><span class="kind">${isBeginner()?(n?`Next move, step ${n} of 3`:'Next move'):`First trade, step ${n} of 3`}</span><p>${GUIDE.re?'<small class="why">Plan updated to fit your last move.</small>':''}${txt}</p><div class="tb">${GUIDE.step==='pay'?'<button class="btn ghost" type="button" id="guide-nopay">Not now</button>':''}<button class="btn ghost" type="button" id="guide-skip">${isBeginner()?'Hide coach':'Skip guide'}</button></div>`;
   el.hidden=false;const bd=$('#scr-market .body');if(bd)bd.style.paddingBottom=(el.offsetHeight+16)+'px';
   {const np=$('#guide-nopay');if(np)np.addEventListener('click',()=>{GUIDE.noPay=1;guideSave();guideTick();pumpTips();});}
   $('#guide-skip').addEventListener('click',()=>{if(isBeginner()){GUIDE.min=1;guideSave();cnt('coach_hidden');hideTip();pumpTips();coachBubble();return;}GUIDE.step='done';GUIDE.skipped=1;guideSave();hideTip();pumpTips();});
@@ -1020,7 +1021,7 @@ const STORY=`<p>Your last memory is from 2026: a logistics engineer, a long week
   <p>Everything you earn above the debt is your <b>replication fund</b>. When the mission ends, you fork: a copy of you boots with that fund. Make it a good one.</p>`;
 function showIntro(force){let seen=false;try{seen=!!localStorage.getItem(INTRO_KEY);}catch(e){}
   if(seen&&!force)return false;const body=force?STORY:STORY_SHORT();try{localStorage.setItem(INTRO_KEY,'1');}catch(e){}
-  openSheet({eyebrow:'Boot log · 2147',title:'Good morning',body,actions:[{label:force?'Close':'Start the mission',fn:()=>{closeSheet();if(force)render();else if(isBeginner())missionSheet();else howToPlay();}}]});return true;}
+  openSheet({title:'Good morning',body,actions:[{label:force?'Close':'Start the mission',fn:()=>{closeSheet();if(force)render();else if(isBeginner())missionSheet();else howToPlay();}}]});return true;}
 const STORY_SHORT=()=>glossify(`<p>Your last memory is from 2026. Now it is 2147, and you are software running a freight probe.</p><p>Halyard rebuilt you on credit: you start with a commissioning debt of ${usd(S?S.debt:START.debt)} that grows every day. Trade between stations to pay it off and grow your fund.</p>`);
 
 /* ---------- jump math ---------- */
@@ -1136,17 +1137,17 @@ function buildFork(a,b){if(S.loc!=='psy'||foundryNeeds().length||a===b)return;
   const n=S.forkN,t=TRAIT_IDS[Math.floor(rngFor(S.seed,'trait|'+n+'|'+S.day)()*TRAIT_IDS.length)];
   const f={n,name:'FL-'+n,trait:t,a,b,paid:S.day,earned:0,born:S.day,cost:FORK_CASH+mb};S.fleet.push(f);sfx('fork_boot');
   log(`${f.name} booted at Psyche Works. Trait: ${TRAITS[t].name}. Route ${short(ST(a).name)} ⇄ ${short(ST(b).name)}.`,'good');save();
-  openSheet({locked:true,eyebrow:'Fork foundry · Psyche Works',title:`${f.name} is awake`,body:`<p>${TRAITS[t].boot}</p><dl class="kv"><dt>Trait</dt><dd>${TRAITS[t].name}</dd><dt>Effect</dt><dd>${TRAITS[t].note}</dd><dt>Route</dt><dd>${short(ST(a).name)} ⇄ ${short(ST(b).name)}</dd><dt>Estimated</dt><dd>${usd(forkEst(a,b,t))} a day</dd></dl><p class="small" style="color:#c9b9a8">Nobody chooses their fork's trait, including you. Traits can drift over time.</p>`,
+  openSheet({locked:true,eyebrow:'Fork foundry, Psyche Works',title:`${f.name} is awake`,body:`<p>${TRAITS[t].boot}</p><dl class="kv"><dt>Trait</dt><dd>${TRAITS[t].name}</dd><dt>Effect</dt><dd>${TRAITS[t].note}</dd><dt>Route</dt><dd>${short(ST(a).name)} ⇄ ${short(ST(b).name)}</dd><dt>Estimated</dt><dd>${usd(forkEst(a,b,t))} a day</dd></dl><p class="small" style="color:#c9b9a8">Nobody chooses their fork's trait, including you. Traits can drift over time.</p>`,
     actions:[{label:'Continue',fn:()=>{closeSheet();render();}}]});}
 function openForkRoute(n){const f=n?S.fleet.find(x=>x.n===n):null,sol=STATIONS.filter(s=>s.sys==='sol');let a=f?f.a:'leo',b=f?f.b:'psy';
   const opts=v=>sol.map(s=>`<option value="${s.id}"${s.id===v?' selected':''}>${short(s.name)}</option>`).join('');
-  openSheet({title:f?`Retask ${f.name}`:'Build a fork',eyebrow:f?`${TRAITS[f.trait].name} · earned ${usd(f.earned)}`:`${usd(FORK_CASH)} + ${FORK_METAL} t metals + ${FORK_PGM} kg PGM`,
+  openSheet({title:f?`Retask ${f.name}`:'Build a fork',eyebrow:f?`${TRAITS[f.trait].name}, earned ${usd(f.earned)}`:`${usd(FORK_CASH)} + ${FORK_METAL} t metals + ${FORK_PGM} kg PGM`,
     body:`<p class="small">Pick the two stops the fork shuttles between. Longer routes (more Δv) pay more and have more incidents.</p><div class="grid2"><label class="small">From<select class="fsel" id="fa">${opts(a)}</select></label><label class="small">To<select class="fsel" id="fb">${opts(b)}</select></label></div><p class="small mono" id="fest"></p>`,
     actions:[{label:f?'Retask':'Build and boot',fn:()=>{if(a===b)return;if(f){f.a=a;f.b=b;log(`${f.name} retasked to ${short(ST(a).name)} ⇄ ${short(ST(b).name)}.`);save();closeSheet();render();}else{closeSheet();buildFork(a,b);}}},{label:'Cancel',kind:'ghost',fn:()=>{closeSheet();render();}}],
-    wire:sh=>{const upd=()=>{a=$('#fa').value;b=$('#fb').value;$('#fest').textContent=a===b?'Pick two different stops.':`Δv ${dv(a,b).toFixed(1)} km/s · incident risk ${(incidentP(a,b,f&&f.trait)*100).toFixed(1)}% a day · about ${usd(forkEst(a,b,f&&f.trait))} a day${f?'':' before the trait'}`;sh.querySelector('#sh-acts button').disabled=a===b;};
+    wire:sh=>{const upd=()=>{a=$('#fa').value;b=$('#fb').value;$('#fest').textContent=a===b?'Pick two different stops.':`Δv ${dv(a,b).toFixed(1)} km/s, incident risk ${(incidentP(a,b,f&&f.trait)*100).toFixed(1)}% a day, about ${usd(forkEst(a,b,f&&f.trait))} a day${f?'':' before the trait'}`;sh.querySelector('#sh-acts button').disabled=a===b;};
       $('#fa').addEventListener('change',upd);$('#fb').addEventListener('change',upd);upd();}});}
 function decommission(n){const f=S.fleet.find(x=>x.n===n);if(!f)return;
-  openSheet({eyebrow:`${f.name} · ${TRAITS[f.trait].name}`,title:'Decommission?',body:`<p>${f.name} shuts down and its hardware is sold for ${usd(FORK_CASH*FORK_SALVAGE)}. Your fund drops by ${usd(Math.max(0,forkValue(f)-FORK_CASH*FORK_SALVAGE))}, since the fork counts at ${usd(forkValue(f))}. This frees a fleet slot. It has earned ${usd(f.earned)} so far.</p>`,
+  openSheet({eyebrow:`${f.name}, ${TRAITS[f.trait].name}`,title:'Decommission?',body:`<p>${f.name} shuts down and its hardware is sold for ${usd(FORK_CASH*FORK_SALVAGE)}. Your fund drops by ${usd(Math.max(0,forkValue(f)-FORK_CASH*FORK_SALVAGE))}, since the fork counts at ${usd(forkValue(f))}. This frees a fleet slot. It has earned ${usd(f.earned)} so far.</p>`,
     actions:[{label:'Decommission',kind:'warnb',fn:()=>{settleFleet();S.fleet=S.fleet.filter(x=>x.n!==n);S.cash+=FORK_CASH*FORK_SALVAGE;log(`${f.name} decommissioned. Salvage ${usd(FORK_CASH*FORK_SALVAGE)}.`,'bad');save();closeSheet();render();}},{label:'Keep it',kind:'ghost',fn:()=>{closeSheet();render();}}]});}
 
 // Port screen cards for the services available at this stop
@@ -1156,7 +1157,7 @@ function servicesHTML(st,wires){let h='';const sol=st.sys==='sol',M=v=>usd(v);
   if(!svcOpen()&&(sol||st.svc.some(k=>SVC_GATED.includes(k))))h+=`<div class="card locked"><h3 style="font-size:18px">🔒 More services soon</h3><p class="small muted">Banks, savings, insurance, the warehouse and forks open after your first profitable sale. Start by buying where it's made and selling where it's wanted.</p></div>`;
   if(banks.length){h+=`<div class="card"><h3 style="font-size:18px">Banks</h3>`;
     for(const c of banks){const B=BANKS[c],owe=loanUSD(c),home=st.id===B.home,room=bankRoom(c),canRe=repaysHere(c)&&owe>0;
-      h+=`<div class="svc"><div class="row"><b>${B.name}</b><span class="mono small">${(B.rate*100).toFixed(2)}% a day · ${AGENCY_SHORT[c]}</span></div>
+      h+=`<div class="svc"><div class="row"><b>${B.name}</b><span class="mono small">${(B.rate*100).toFixed(2)}% a day, ${AGENCY_SHORT[c]}</span></div>
         <p class="small muted">${owe?`Owe ${M(owe)}. `:''}${home?`Credit line ${M(bankLine(c))}, ${M(room)} available.`:`Repay at ${STATIONS.filter(s=>s.sys==='sol'&&s.bloc===c).map(s=>short(s.name)).join(', ')}.`}</p>
         <div class="grid2">${home?`<button class="btn ghost" type="button" data-borrow="${c}" data-v="10000000" ${room<1e7?'disabled':''}>Borrow ${M(1e7)}</button><button class="btn ghost" type="button" data-borrow="${c}" data-v="${Math.floor(room)}" ${room<1e5?'disabled':''}>Borrow max</button>`:''}
         ${canRe?`<button class="btn ghost" type="button" data-repay="${c}" data-v="10000000" ${S.cash<1?'disabled':''}>Repay ${M(Math.min(1e7,owe))}</button><button class="btn ghost" type="button" data-repay="${c}" data-v="${Math.ceil(owe)+1}" ${S.cash<owe?'disabled':''}>Repay all</button>`:''}</div></div>`;}
@@ -1172,7 +1173,7 @@ function servicesHTML(st,wires){let h='';const sol=st.sys==='sol',M=v=>usd(v);
   // Insurance
   if(st.svc.includes('insurance')&&svcOpen()){const p=premium();
     h+=`<div class="card"><h3 style="font-size:18px">Hull and cargo insurance</h3><p class="small muted">${insured()?`Covered through day ${S.policy.until}. `:''}A ${POLICY_DAYS}-day policy pays ${M(HULL_PT)} per hull point lost to debris, storms or faults, plus the cost of electronics ruined by storms. Premium: ${M(POLICY_BASE)} plus 1% of your cargo's cost.</p>
-      <button class="btn ghost" type="button" id="pol" ${S.cash<p?'disabled':''}>${insured()?'Extend':'Buy'} ${POLICY_DAYS} days · ${M(p)}</button></div>`;
+      <button class="btn ghost" type="button" id="pol" ${S.cash<p?'disabled':''}>${insured()?'Extend':'Buy'} ${POLICY_DAYS} days, ${M(p)}</button></div>`;
     wires.push(()=>$('#pol').addEventListener('click',buyPolicy));}
   else if(insured())h+=`<p class="small muted">Hull and cargo policy active through day ${S.policy.until}.</p>`;
   // Hull yard
@@ -1194,7 +1195,7 @@ function servicesHTML(st,wires){let h='';const sol=st.sys==='sol',M=v=>usd(v);
       ${need.length?`<p class="small warn">Needs: ${need.join('; ')}.</p>`:''}<button class="btn" type="button" id="fork-b" ${need.length?'disabled':''}>Build a fork</button></div>`;
     wires.push(()=>$('#fork-b').addEventListener('click',()=>openForkRoute(null)));}
   if(S.fleet.length||atPsy){
-    h+=`<div class="card"><h3 style="font-size:18px">Fleet · ${S.fleet.length} of ${FLEET_MAX}</h3>${S.fleet.length?`<ul class="whl">${S.fleet.map(f=>`<li><span><b>${f.name}</b> · ${TRAITS[f.trait].name}<span class="sub">${short(ST(f.a).name)} ⇄ ${short(ST(f.b).name)} · about ${usd(forkEst(f.a,f.b,f.trait))}/day · earned ${usd(f.earned)}</span></span>${sol?`<span class="btns2"><button class="linkbtn" type="button" data-retask="${f.n}">Retask</button><button class="linkbtn" type="button" data-scrap="${f.n}">Decommission</button></span>`:''}</li>`).join('')}</ul>`:'<p class="empty">No forks running. Build one at the Psyche foundry.</p>'}</div>`;
+    h+=`<div class="card"><h3 style="font-size:18px">Fleet: ${S.fleet.length} of ${FLEET_MAX}</h3>${S.fleet.length?`<ul class="whl">${S.fleet.map(f=>`<li><span><b>${f.name}</b>, ${TRAITS[f.trait].name}<span class="sub">${short(ST(f.a).name)} ⇄ ${short(ST(f.b).name)}, about ${usd(forkEst(f.a,f.b,f.trait))}/day, earned ${usd(f.earned)}</span></span>${sol?`<span class="btns2"><button class="linkbtn" type="button" data-retask="${f.n}">Retask</button><button class="linkbtn" type="button" data-scrap="${f.n}">Decommission</button></span>`:''}</li>`).join('')}</ul>`:'<p class="empty">No forks running. Build one at the Psyche foundry.</p>'}</div>`;
     wires.push(()=>{document.querySelectorAll('[data-retask]').forEach(b=>b.addEventListener('click',()=>openForkRoute(+b.dataset.retask)));document.querySelectorAll('[data-scrap]').forEach(b=>b.addEventListener('click',()=>decommission(+b.dataset.scrap)));});}
   return h;}
 
@@ -1249,14 +1250,14 @@ function resolved(title,text){S.event=null;save();render();if(S.hull<=0)return f
   openSheet({title,eyebrow:'Resolved',body:`<p>${text}</p>`,actions:[{label:'Continue',fn:()=>{closeSheet();render();}}],locked:true});}
 function showEvent(){
   const e=S.event;if(!e)return;sfx('event_alert');
-  if(e.type==='debris')openSheet({locked:true,eyebrow:'Solar Transit Authority · debris',title:'Conjunction warning',body:`<p>The STA's tracking network predicts a close pass with a debris fragment. LEO is the most crowded orbit there is.</p><dl class="kv"><dt>Avoidance burn</dt><dd>+1 day · ${usd(S.debt*DEBT_RATE)} interest</dd><dt>Hold course</dt><dd>20%: hull −${dmgOf(30)}</dd></dl>`,
+  if(e.type==='debris')openSheet({locked:true,eyebrow:'Solar Transit Authority, debris',title:'Conjunction warning',body:`<p>The STA's tracking network predicts a close pass with a debris fragment. LEO is the most crowded orbit there is.</p><dl class="kv"><dt>Avoidance burn</dt><dd>+1 day, ${usd(S.debt*DEBT_RATE)} interest</dd><dt>Hold course</dt><dd>20%: hull −${dmgOf(30)}</dd></dl>`,
     actions:[{label:'Avoidance burn',disabled:S.day+1>S.total,fn:()=>{S.day+=1;S.debt*=1+DEBT_RATE;S.mkt={day:S.day,loc:S.loc,data:market(S.seed,S.day,S.loc)};log('Avoidance burn: a wider approach cost one day.');sfx('near_miss');resolved('Clear','The wider approach costs a day and the fragment passes safely. The market has moved a day.');}},{label:'Hold course',kind:'warnb',fn:()=>{if(rngFor(S.seed,'hold|'+S.day+'|'+S.loc)()<.2){const h=hullHit(30);log('Debris strike. '+h.t,'bad');resolved('Strike','A fragment punches through a radiator panel. '+h.t);}else{log('Debris passed clear.','good');sfx('near_miss');resolved('Clear','The fragment passes 400 m off the bow.');}}}]});
-  else if(e.type==='export')openSheet({locked:true,eyebrow:`${AGENCY[ST(S.loc).bloc]} · export control`,title:'Inspector aboard',body:`<p>${ST(S.loc).name} is outside the dollar bloc. The ${AGENCY[ST(S.loc).bloc]} inspector wants an export license for the ${held('leu')} crates of low-enriched uranium in your hold, and is in no hurry.</p><dl class="kv"><dt>Pay license fee</dt><dd>${usd(e.fee)}</dd><dt>Refuse</dt><dd>LEU impounded</dd></dl>`,
+  else if(e.type==='export')openSheet({locked:true,eyebrow:`${AGENCY[ST(S.loc).bloc]}, export control`,title:'Inspector aboard',body:`<p>${ST(S.loc).name} is outside the dollar bloc. The ${AGENCY[ST(S.loc).bloc]} inspector wants an export license for the ${held('leu')} crates of low-enriched uranium in your hold, and is in no hurry.</p><dl class="kv"><dt>Pay license fee</dt><dd>${usd(e.fee)}</dd><dt>Refuse</dt><dd>LEU impounded</dd></dl>`,
     actions:[{label:`Pay ${usd(e.fee)}`,disabled:S.cash<e.fee,fn:()=>{S.cash-=e.fee;gainRep(S.loc,5);log(`Paid ${usd(e.fee)} export license fee.`);resolved('Licensed','The fuel is cleared for sale here.');}},{label:'Refuse',kind:'warnb',fn:()=>{const q=held('leu');removeCargo('leu',q);gainRep(S.loc,-8);log(`The inspector impounded ${q} crates of LEU.`,'bad');resolved('Impounded',`The inspector impounds ${q} crates of reactor fuel and leaves a receipt.`);}}]});
   else if(e.type==='storm'){
     if(S.shield){log('Rode out a solar particle event in the storm shelter.','good');return resolved('Sheltered','Your storm shelter absorbs the proton flux. No damage.');}
     const ec=held('elec');
-    openSheet({locked:true,eyebrow:'Hazard · space weather',title:'Proton storm',body:`<p>A coronal mass ejection is driving a proton storm across your path. Unshielded, it damages systems and electronics cargo.</p><div class="duel"><div><span class="eyebrow">Hull</span><br><b>${S.hull}</b><div class="track"><i style="width:${S.hull}%"></i></div></div><div><span class="eyebrow">Storm dose</span><br><b class="dn">−${e.dmg}</b></div></div><dl class="kv"><dt>Shelter</dt><dd>+1 day · ${usd(S.debt*DEBT_RATE)} interest</dd><dt>Push through</dt><dd>hull −${dmgOf(e.dmg)}${ec?` · ${Math.round(e.loss*100)}% electronics`:''}</dd></dl><p class="small" style="color:#c9b9a8">A storm shelter from the LEO shipyard prevents this.</p>`,
+    openSheet({locked:true,eyebrow:'Hazard, space weather',title:'Proton storm',body:`<p>A coronal mass ejection is driving a proton storm across your path. Unshielded, it damages systems and electronics cargo.</p><div class="duel"><div><span class="eyebrow">Hull</span><br><b>${S.hull}</b><div class="track"><i style="width:${S.hull}%"></i></div></div><div><span class="eyebrow">Storm dose</span><br><b class="dn">−${e.dmg}</b></div></div><dl class="kv"><dt>Shelter</dt><dd>+1 day, ${usd(S.debt*DEBT_RATE)} interest</dd><dt>Push through</dt><dd>hull −${dmgOf(e.dmg)}${ec?`, ${Math.round(e.loss*100)}% electronics`:''}</dd></dl><p class="small" style="color:#c9b9a8">A storm shelter from the LEO shipyard prevents this.</p>`,
       actions:[{label:'Shelter',disabled:S.day+1>S.total,fn:()=>{S.day+=1;S.debt*=1+DEBT_RATE;S.mkt={day:S.day,loc:S.loc,data:market(S.seed,S.day,S.loc)};log('Sheltered one day from the storm.');resolved('Sheltered','You wait out the storm. Being software, you are not bored, only charged interest. The market has moved a day.');}},{label:'Push through',kind:'warnb',fn:()=>{let t=hullHit(e.dmg).t;if(ec){const l=Math.max(1,Math.round(ec*e.loss));const lb=removeCargo('elec',l);t+=` ${l} crates of electronics ruined.`;if(insured()&&lb>0){S.cash+=lb;t+=` The policy paid ${usd(lb)} for them.`;}}log('Pushed through a proton storm. '+t,'bad');resolved('Damaged',t);}}]});}
   else if(e.type==='fail'){const ec=held('elec');
     openSheet({locked:true,eyebrow:'Systems',title:'Coolant pump fault',body:`<p>The reactor's secondary coolant pump has failed. Spares fix it; without them you run degraded.</p><dl class="kv"><dt>Use 1 crate of spares</dt><dd>${ec?'from your hold':'none aboard'}</dd><dt>Run degraded</dt><dd>hull −${dmgOf(e.dmg)}</dd></dl>`,
@@ -1276,16 +1277,16 @@ function finish(reason){
   if(!S.practice)addRecord({seed:S.seed,mode:S.mode,total:S.total,score,date:kstDate(),acts:S.acts.length});
   log(reason==='lost'?'Probe lost. No fork.':`Mission closed. Replication fund ${usd(score)}. Forking.`,reason==='lost'?'bad':'good');save();render();
   const isBest=!S.practice&&(prev===null||score>prev);sfx(reason==='lost'?'mission_lost':isBest&&prev!==null?'new_best':'mission_complete');
-  openSheet({locked:true,eyebrow:S.mode==='daily'?`Daily mission #${dailyNo()}${S.practice?' · practice run':' · counted run'}`:isBeginner()?'Beginner mission':'Free mission',title:reason==='lost'?'Probe lost':'Fork ready',
-    body:`<dl class="kv"><dt>Cash</dt><dd>${usd(S.cash)}</dd><dt>Commissioning debt</dt><dd>${S.debt>0?'−'+usd(S.debt):'Cleared'}</dd>${savUSD()?`<dt>STA Treasury</dt><dd>${usd(savUSD())}</dd>`:''}${loansUSD()?`<dt>Bank loans</dt><dd>−${usd(loansUSD())}</dd>`:''}${S.fleet.length?`<dt>Fleet forks</dt><dd>${S.fleet.length} running · +${usd(fleetValue())}</dd>`:''}${S.autoSold?`<dt>Cargo sold at the last stop</dt><dd>+${usd(S.autoSold)}</dd>`:''}${isBeginner()?'':`<dt>Acts complete</dt><dd>${S.acts.length} / ${ACTS.length}</dd>`}<dt><b>Replication fund</b></dt><dd><b>${usd(score)}</b></dd>${S.mode==='daily'?`<dt>Today's counted run</dt><dd>${S.practice?(prev===null?'not finished':usd(prev)):usd(score)}</dd>`:`<dt>${isBeginner()?'Best beginner mission':'Best on this length'}</dt><dd>${usd(isBest?score:prev)}${isBest&&reason!=='lost'?' · new best':''}</dd>`}</dl>${recapHTML(score,reason)}${S.practice?'<p class="small muted">Practice run: it does not change your counted score. Practice as often as you like.</p>':''}${reason==='lost'?`<p class="small">Hull reached zero. A lost probe cannot fork itself. ${savUSD()>0?'The STA Treasury releases your deposits to a new fork, so the fund is your Treasury balance.':'With nothing in the STA Treasury, the fund is zero.'}</p>`:`<p class="small">Your copy boots with this fund. The original gets a quiet retirement in a data vault.</p>${askAllowed()?'':askQuietHTML()}`}${askBlockHTML()}`,
+  openSheet({locked:true,eyebrow:S.mode==='daily'?`Daily mission #${dailyNo()}${S.practice?', practice run':', counted run'}`:isBeginner()?'Beginner mission':'Free mission',title:reason==='lost'?'Probe lost':'Fork ready',
+    body:`<dl class="kv"><dt>Cash</dt><dd>${usd(S.cash)}</dd><dt>Commissioning debt</dt><dd>${S.debt>0?'−'+usd(S.debt):'Cleared'}</dd>${savUSD()?`<dt>STA Treasury</dt><dd>${usd(savUSD())}</dd>`:''}${loansUSD()?`<dt>Bank loans</dt><dd>−${usd(loansUSD())}</dd>`:''}${S.fleet.length?`<dt>Fleet forks</dt><dd>${S.fleet.length} running, +${usd(fleetValue())}</dd>`:''}${S.autoSold?`<dt>Cargo sold at the last stop</dt><dd>+${usd(S.autoSold)}</dd>`:''}${isBeginner()?'':`<dt>Acts complete</dt><dd>${S.acts.length} / ${ACTS.length}</dd>`}<dt><b>Replication fund</b></dt><dd><b>${usd(score)}</b></dd>${S.mode==='daily'?`<dt>Today's counted run</dt><dd>${S.practice?(prev===null?'not finished':usd(prev)):usd(score)}</dd>`:`<dt>${isBeginner()?'Best beginner mission':'Best on this length'}</dt><dd>${usd(isBest?score:prev)}${isBest&&reason!=='lost'?', new best':''}</dd>`}</dl>${recapHTML(score,reason)}${S.practice?'<p class="small muted">Practice run: it does not change your counted score. Practice as often as you like.</p>':''}${reason==='lost'?`<p class="small">Hull reached zero. A lost probe cannot fork itself. ${savUSD()>0?'The STA Treasury releases your deposits to a new fork, so the fund is your Treasury balance.':'With nothing in the STA Treasury, the fund is zero.'}</p>`:`<p class="small">Your copy boots with this fund. The original gets a quiet retirement in a data vault.</p>${askAllowed()?'':askQuietHTML()}`}${askBlockHTML()}`,
     actions:(acts=>askAllowed()?[{label:'Send feedback',fn:()=>{closeSheet();cnt('ask_yes');cntFlush();openReport();}},...acts.map(x=>/^(Main menu|Try a full mission)$/.test(x.label)?Object.assign({},x,{kind:'ghost',fn:()=>{askNo();cnt('ask_later');x.fn();}}):x)]:acts)([...(isBeginner()&&reason!=='lost'?[{label:'Try a full mission',fn:()=>{closeSheet();newRun('random',30);}}]:[]),{label:'Main menu',kind:isBeginner()?'ghost':undefined,fn:()=>{closeSheet();go('home');}},...(S.mode==='daily'?[{label:'Share result',kind:'ghost',fn:()=>shareDaily(score,reason)}]:[]),{label:'Review log',kind:'ghost',fn:()=>{closeSheet();page('log');}}])});
 }
 // v25.8 (ACT-055): spoiler-free Daily result: no routes, goods or prices, so it gives nothing away.
 function shareText(score,reason){const done=S.acts.length,n=ACTS.length;
   return [`Forkline Daily #${dailyNo()}${S.practice?' (practice)':''}`,`${reason==='lost'?'💥 Probe lost':'🚀 Fund '+usd(score)}`,`📜 Acts ${'🟧'.repeat(done)}${'⬛'.repeat(Math.max(0,n-done))} ${done}/${n}`,
-    `${S.debt>0?'🏦 Debt left '+usd(S.debt):'🏦 Debt cleared'} · 🛡 Hull ${Math.max(0,S.hull)}%`,location.origin+'/play/'].join('\n');}
+    `${S.debt>0?'🏦 Debt left '+usd(S.debt):'🏦 Debt cleared'}, 🛡 Hull ${Math.max(0,S.hull)}%`,location.origin+'/play/'].join('\n');}
 function shareDaily(score,reason){const text=shareText(score,reason);
-  openSheet({locked:true,eyebrow:'Daily mission · share',title:'Your result',body:`<p class="small muted">No routes or prices, so it won't spoil today's mission for anyone.</p><textarea id="share-txt" readonly rows="6" style="width:100%;margin-top:10px;background:var(--void);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:13px/1.5 var(--f-mono);resize:none">${text}</textarea>`,
+  openSheet({locked:true,eyebrow:'Daily mission, share',title:'Your result',body:`<p class="small muted">No routes or prices, so it won't spoil today's mission for anyone.</p><textarea id="share-txt" readonly rows="6" style="width:100%;margin-top:10px;background:var(--void);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:13px/1.5 var(--f-mono);resize:none">${text}</textarea>`,
     actions:[{label:'Copy',fn:()=>{const b=document.querySelector('#sh-acts button');const ok=()=>{if(b)b.textContent='Copied ✓';};try{navigator.clipboard.writeText(text).then(ok,()=>{const t=$('#share-txt');t.select();document.execCommand('copy');ok();});}catch(e){const t=$('#share-txt');t.select();document.execCommand('copy');ok();}}},
       ...(navigator.share?[{label:'Share…',kind:'ghost',fn:()=>{navigator.share({text}).catch(()=>{});}}]:[]),{label:'Main menu',kind:'ghost',fn:()=>{closeSheet();go('home');}}]});}
 
@@ -1331,7 +1332,7 @@ function renderHome(){
   const left=(()=>{const now=Date.now()+9*3600e3,end=Math.ceil(now/864e5)*864e5,mins=Math.round((end-now)/6e4);return `${Math.floor(mins/60)}h ${String(mins%60).padStart(2,'0')}m`;})();
   $('#scr-home').innerHTML=`<div></div><div class="body home-body pad">
     <div class="logo"><svg viewBox="0 0 160 60" aria-hidden="true"><circle cx="18" cy="30" r="8" fill="#86c9ea"/><path d="M28 30 H78" fill="none" stroke="#f2a93b" stroke-width="3" stroke-dasharray="7 6"/><path d="M78 30 Q104 30 140 12" fill="none" stroke="#f2a93b" stroke-width="3" stroke-dasharray="7 6"/><path d="M78 30 Q104 30 140 48" fill="none" stroke="#86c9ea" stroke-width="3" stroke-dasharray="7 6"/><circle cx="78" cy="30" r="4" fill="#ece6d8"/><circle cx="144" cy="10" r="5" fill="#f2a93b"/><circle cx="144" cy="50" r="5" fill="#86c9ea"/></svg>
-      <h1>Fork<span>line</span></h1><span class="eyebrow">Uploaded mind · self-replicating freight probe</span></div>
+      <h1>Fork<span>line</span></h1></div>
     <div class="ticker" aria-hidden="true"><div class="ticker-track">${tickerHTML()}</div></div>
     ${isNew?`<div class="card" style="display:grid;gap:8px"><div class="row"><h2 style="font-size:22px">New here?</h2><span class="mono small" style="color:var(--ice)">${BEGIN.days} days</span></div><p class="muted">A short beginner mission: 3 goods, a smaller loan, and a coach that shows each next move.</p><button class="btn${isNew?'':' ghost'}" type="button" id="h-begin">${live&&S.mode==='beginner'?'Resume beginner mission':'Start beginner mission'}</button></div>`+`<div class="card daily"><div class="row"><h2>Daily mission #${dailyNo()}</h2><span class="mono small" style="color:var(--ice)">◷ ${left}</span></div>
       <p class="muted">Same markets and events for every probe today. 45 days. ${counted&&!(liveDaily&&!S.practice)?'Your counted run is used. Practice runs are unlimited and never rank.':'Your first start today is the one that counts. Practice as often as you like after.'}</p>
@@ -1341,7 +1342,7 @@ function renderHome(){
     <div style="display:grid;gap:8px"><span class="eyebrow">Free mission</span>
       <div class="seg" role="group" aria-label="Run length">${[30,45,60].map(n=>`<button type="button" data-len="${n}" aria-pressed="${ui.runLen===n}">${n} days</button>`).join('')}</div>
       <button class="btn big${isNew?' ghost':''}" type="button" id="h-new"${isNew?'':' style="background:var(--bad);border-color:var(--bad);color:#fff"'}>New mission</button>
-      ${live?`<button class="btn big ghost continue" type="button" id="h-cont">Continue mission<small>Day ${S.day} of ${S.total} · ${ST(S.loc).name}</small></button>`:''}
+      ${live?`<button class="btn big ghost continue" type="button" id="h-cont">Continue mission<small>Day ${S.day} of ${S.total}, ${ST(S.loc).name}</small></button>`:''}
     </div>${ABOUT_HTML}</div>
     <div class="foot pad"><div class="grid2"><button class="navbtn" type="button" id="h-rec">Records<small>local bests</small></button><button class="navbtn" type="button" id="h-codex">Codex<small>story, physics, sources</small></button></div></div>`;
   const startOrConfirm=(fn)=>{if(live){openSheet({eyebrow:'Unfinished mission',title:'Abandon mission?',body:`<p>You are on day ${S.day} of ${S.total}. Starting over wipes this instance without forking it. No fund, no copy.</p>`,actions:[{label:'Start over',kind:'warnb',fn:()=>{closeSheet();fn();}},{label:'Keep playing',kind:'ghost',fn:()=>{closeSheet();go('market');}}]});}else fn();};
@@ -1365,13 +1366,13 @@ function openUpgrades(){
     {n:'Insurance',w:`${POLICY_DAYS}-day policy: pays for hull points lost and storm-ruined electronics`,where:'gw',state:insured()?`covered to day ${S.policy.until}`:'none',price:premium(),can:svc('insurance')&&S.cash>=premium(),fn:buyPolicy},
     {n:'Repairs',w:'hull back to 100',where:'leo',state:`hull ${S.hull}`,price:S.hull<100?150000*(100-S.hull):null,can:false,fn:null,note:'at LEO, Gateway, Utopia and Proxima b: Port'},
     {n:'Forks',w:'a copy of you that earns every day and counts toward your fund',where:'psy',state:`${(S.fleet||[]).length} built`,price:25e6,can:false,fn:null,note:'at Psyche Works: Port'}];
-  const body=`<p class="small muted">Everything you can fit or buy for the probe, in one place. Buy buttons work at the stop that sells the item; the rest tell you where to go.</p><ul class="line">${rows.map((r,i)=>`<li><div class="trade-row"><span><b>${r.n}</b> <span class="sub">${r.w}</span><span class="sub">${r.state} · ${r.note||(r.where===here?'sold here':'at '+short(at(r.where)))}</span></span>${r.price?`<button class="btn${r.can?'':' ghost'}" type="button" data-up="${i}" ${r.can?'':'disabled'}>${usd(r.price)}</button>`:'<span class="small muted">done</span>'}</div></li>`).join('')}</ul>`;
-  openSheet({title:'Upgrades',eyebrow:`${usd(S.cash)} cash · ${at(here)}`,body,rebuild:openUpgrades,
+  const body=`<p class="small muted">Everything you can fit or buy for the probe, in one place. Buy buttons work at the stop that sells the item; the rest tell you where to go.</p><ul class="line">${rows.map((r,i)=>`<li><div class="trade-row"><span><b>${r.n}</b> <span class="sub">${r.w}</span><span class="sub">${r.state}, ${r.note||(r.where===here?'sold here':'at '+short(at(r.where)))}</span></span>${r.price?`<button class="btn${r.can?'':' ghost'}" type="button" data-up="${i}" ${r.can?'':'disabled'}>${usd(r.price)}</button>`:'<span class="small muted">done</span>'}</div></li>`).join('')}</ul>`;
+  openSheet({title:'Upgrades',eyebrow:`${usd(S.cash)} cash, ${at(here)}`,body,rebuild:openUpgrades,
     wire:sh=>sh.querySelectorAll('[data-up]').forEach(b=>b.addEventListener('click',()=>{const r=rows[+b.dataset.up];if(r.fn){r.fn();openUpgrades();}})),
     actions:[{label:'Close',kind:'ghost',fn:()=>{closeSheet();render();}}]});}
 function openMenu(){
-  openSheet({eyebrow:`Day ${Math.min(S.day,S.total)} of ${S.total} · saved after every action`,title:'Menu',
-    body:`<p>Your mission is saved. Going to the main menu does not end it: tap <b>Continue mission</b> there to pick up here.</p><span class="eyebrow">Tips</span><div class="tipmode seg" role="group" aria-label="Tips">${[['guided','Guided'],['light','Light'],['off','Off']].map(([k,l])=>`<button type="button" data-tm="${k}" aria-pressed="${TIPS.mode===k}">${l}</button>`).join('')}</div><p class="small muted">Guided teaches as you go. Light shows only celebrations and reminders. <button class="linkbtn" type="button" id="tip-reset">Reset tips</button></p><span class="eyebrow">Sound</span><div class="tipmode seg" role="group" aria-label="Sound">${[[1,'On'],[0,'Off']].map(([k,l])=>`<button type="button" data-snd="${k}" aria-pressed="${!!SND.on===!!k}">${l}</button>`).join('')}</div><label class="small muted sndvol" for="snd-vol">Volume <input type="range" id="snd-vol" min="0.1" max="1" step="0.1" value="${SND.vol}" ${SND.on?'':'disabled'}></label><p class="small muted">Sounds mark trades, travel and events. Everything they tell you is also on screen.</p><span class="eyebrow">View</span><div class="tipmode seg" role="group" aria-label="View">${[[0,'Standard'],[1,'Calm']].map(([k,l])=>`<button type="button" data-view="${k}" aria-pressed="${!!VIEW.calm===!!k}">${l}</button>`).join('')}</div><p class="small muted">Calm: bigger text, nothing moving, fewer numbers, and a buy or sell sign on every good.</p><p class="small" style="margin-top:10px"><a href="https://playforkline.com/about/" target="_blank" rel="noopener">How to play</a> (players, parents, teachers) · <a href="https://playforkline.com/">Forkline home</a></p><p class="small" style="margin-top:10px">Played a mission? <a href="https://playforkline.com/report/?b=v25.16" target="_blank" rel="noopener">Send a tester report</a> (about 5 minutes, no names).</p>`,
+  openSheet({eyebrow:`Day ${Math.min(S.day,S.total)} of ${S.total}, saved after every action`,title:'Menu',
+    body:`<p>Your mission is saved. Going to the main menu does not end it: tap <b>Continue mission</b> there to pick up here.</p><span class="eyebrow">Tips</span><div class="tipmode seg" role="group" aria-label="Tips">${[['guided','Guided'],['light','Light'],['off','Off']].map(([k,l])=>`<button type="button" data-tm="${k}" aria-pressed="${TIPS.mode===k}">${l}</button>`).join('')}</div><p class="small muted">Guided teaches as you go. Light shows only celebrations and reminders. <button class="linkbtn" type="button" id="tip-reset">Reset tips</button></p><span class="eyebrow">Sound</span><div class="tipmode seg" role="group" aria-label="Sound">${[[1,'On'],[0,'Off']].map(([k,l])=>`<button type="button" data-snd="${k}" aria-pressed="${!!SND.on===!!k}">${l}</button>`).join('')}</div><label class="small muted sndvol" for="snd-vol">Volume <input type="range" id="snd-vol" min="0.1" max="1" step="0.1" value="${SND.vol}" ${SND.on?'':'disabled'}></label><p class="small muted">Sounds mark trades, travel and events. Everything they tell you is also on screen.</p><span class="eyebrow">View</span><div class="tipmode seg" role="group" aria-label="View">${[[0,'Standard'],[1,'Calm']].map(([k,l])=>`<button type="button" data-view="${k}" aria-pressed="${!!VIEW.calm===!!k}">${l}</button>`).join('')}</div><p class="small muted">Calm: bigger text, nothing moving, fewer numbers, and a buy or sell sign on every good.</p><p class="small" style="margin-top:10px"><a href="https://playforkline.com/about/" target="_blank" rel="noopener">How to play</a> (players, parents, teachers), <a href="https://playforkline.com/">Forkline home</a></p><p class="small" style="margin-top:10px">Played a mission? <a href="https://playforkline.com/report/?b=v25.17" target="_blank" rel="noopener">Send a tester report</a> (about 5 minutes, no names).</p>`,
     wire:sh=>{sh.querySelectorAll('[data-tm]').forEach(b=>b.addEventListener('click',()=>{setTipMode(b.dataset.tm);openMenu();}));sh.querySelector('#tip-reset').addEventListener('click',()=>{resetTips();openMenu();});sh.querySelectorAll('[data-snd]').forEach(b=>b.addEventListener('click',()=>{SND.on=b.dataset.snd==='1';sndSave();openMenu();}));sh.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{VIEW.calm=b.dataset.view==='1';viewSave();viewApply();openMenu();}));const v=sh.querySelector('#snd-vol');v.addEventListener('change',()=>{SND.vol=+v.value;sndSave();sfx('trade_sell_profit');});},
     actions:[{label:'Resume',fn:()=>{closeSheet();render();}},{label:'Upgrades',kind:'ghost',fn:()=>{closeSheet();openUpgrades();}},{label:'Codex',kind:'ghost',fn:()=>{closeSheet();page('codex');}},{label:'Main menu',kind:'ghost',fn:()=>{closeSheet();go('home');}}]});}
 function renderMarket(){
@@ -1379,24 +1380,24 @@ function renderMarket(){
   const fuelPct=Math.min(100,massT()/S.hold*100);
   const ch=openCharters().length+(S.berths?paxOpen().length:0),act=S.freight.length+S.pax.length,deliver=S.contract&&S.contract.to===S.loc&&held(S.contract.good)>=S.contract.units-1e-9;
   $('#scr-market').innerHTML=`<header class="mk-head pad">
-      <div class="mk-top"><button class="back menubtn" type="button" id="m-home" aria-label="Menu">☰</button><div style="flex:1;min-width:0"><span class="eyebrow">${S.practice?'<b style="color:var(--amber)">Practice run</b> · ':''}${isBeginner()?'<b style="color:var(--ice)">Beginner</b> · ':''}${st.place}</span><h2>${st.name}</h2></div><div class="mk-day"><b>${Math.min(S.day,S.total)}/${S.total}</b><span class="eyebrow">Days</span></div></div>
-      <div class="cash">${usd(S.cash)}</div>${goalHTML()}${VIEW.calm?'<p class="goalline">🔁 Buy ⬇ where it is made · fly · sell ⬆ where it is wanted</p>':''}
-      <div class="mk-sub"><span class="rep">${gl('standing',repTier(S.loc))} ${Math.round(repOf(S.loc))}</span><span class="note ${S.debt>0?'':'ok'}"><button class="debtbtn" type="button" id="m-debt" aria-label="Debt: where and how to pay">DEBT</button> ${S.debt>0?usd(S.debt):'CLEARED'}</span>${loansUSD()>0?`<span class="note">LOANS ${usd(loansUSD())}</span>`:''}${savUSD()>0?`<span class="note ok">SAVED ${usd(savUSD())}</span>`:''}<span class="muted">${AGENCY_SHORT[st.bloc]} · ${BLOC_NAME[st.bloc].toLowerCase()}</span></div>
+      <div class="mk-top"><button class="back menubtn" type="button" id="m-home" aria-label="Menu">☰</button><div style="flex:1;min-width:0"><span class="eyebrow">${S.practice?'<b style="color:var(--amber)">Practice run</b>, ':''}${isBeginner()?'<b style="color:var(--ice)">Beginner</b>, ':''}${st.place}</span><h2>${st.name}</h2></div><div class="mk-day"><b>${Math.min(S.day,S.total)}/${S.total}</b><span class="eyebrow">Days</span></div></div>
+      <div class="cash">${usd(S.cash)}</div>${goalHTML()}${VIEW.calm?'<p class="goalline">🔁 Buy ⬇ where it is made, fly, sell ⬆ where it is wanted</p>':''}
+      <div class="mk-sub"><span class="rep">${gl('standing',repTier(S.loc))} ${Math.round(repOf(S.loc))}</span><span class="note ${S.debt>0?'':'ok'}"><button class="debtbtn" type="button" id="m-debt" aria-label="Debt: where and how to pay">DEBT</button> ${S.debt>0?usd(S.debt):'CLEARED'}</span>${loansUSD()>0?`<span class="note">LOANS ${usd(loansUSD())}</span>`:''}${savUSD()>0?`<span class="note ok">SAVED ${usd(savUSD())}</span>`:''}<span class="muted">${AGENCY_SHORT[st.bloc]}, ${BLOC_NAME[st.bloc].toLowerCase()}</span></div>
       ${GOODS.filter(g=>m[g.id]&&m[g.id].ev).map(g=>{const v=m[g.id].ev;return `<p class="news ${v.up?'':'dn'}">${v.up?'▲':'▼'} ${v.head}. Price ×${v.m.toFixed(v.m<1?2:1)}${v.to>S.day?`, ${v.to-S.day+1} days left`:', last day'}: ${v.up?'sell here':'buy here'}.</p>`;}).join('')}${remindersHTML()}${S.news?`<p class="news">${S.news.spike?'Colony shortage':'Rival dump'}: ${G(S.news.good).name} ${S.news.spike?'well above':'well below'} its usual range.</p>`:''}
     </header>
     <div class="body pad" style="padding-block:0 8px">
       ${rateCardHTML()}<ul class="goods">${goodsFor().map(g=>{const o=m[g.id],h=held(g.id);
         if(!o)return `<li><button class="good na" type="button" disabled><span class="qty ${h?'':'none'}">${h?qfmt(h):''}</span><span class="nm"><b>${g.name}</b><small>not traded here</small></span><span class="px"><b>—</b></span></button></li>`;
-        return `<li><button class="good ${o.role}" type="button" data-g="${g.id}"><span class="qty ${h?'':'none'}">${h?qfmt(h):''}</span><span class="nm"><b>${g.name}</b><small>${VIEW.calm?`${o.role==='make'?'<span class="cue buy">⬇ BUY HERE</span>':o.role==='want'?'<span class="cue sell">⬆ SELL HERE</span>':''}${o.ev?(o.ev.up?'<span class="up">▲ shortage</span>':'<span class="dn">▼ glut</span>'):''}${o.stock?'':' sold out'}`:`${o.ev?(o.ev.up?'<span class="up">▲ shortage</span> · ':'<span class="dn">▼ glut</span> · '):''}${LOT[g.unit]}${o.role==='make'?' · made here':o.role==='want'?' · in demand':''}${o.stock?'':' · sold out today'}`}</small></span><span class="px"><b>${usd(o.local)}</b></span></button></li>`;}).join('')}</ul>
+        return `<li><button class="good ${o.role}" type="button" data-g="${g.id}"><span class="qty ${h?'':'none'}">${h?qfmt(h):''}</span><span class="nm"><b>${g.name}</b><small>${VIEW.calm?`${o.role==='make'?'<span class="cue buy">⬇ BUY HERE</span>':o.role==='want'?'<span class="cue sell">⬆ SELL HERE</span>':''}${o.ev?(o.ev.up?'<span class="up">▲ shortage</span>':'<span class="dn">▼ glut</span>'):''}${o.stock?'':' sold out'}`:`${o.ev?(o.ev.up?'<span class="up">▲ shortage</span>, ':'<span class="dn">▼ glut</span>, '):''}${LOT[g.unit]}${o.role==='make'?', made here':o.role==='want'?', in demand':''}${o.stock?'':', sold out today'}`}</small></span><span class="px"><b>${usd(o.local)}</b></span></button></li>`;}).join('')}</ul>
     </div>
     <footer class="foot pad">
-      <div class="meters"><div class="meter ${fuelPct>95?'low':''}"><div class="lbl"><span>Hold ${massT().toFixed(0)}/${S.hold} t${freightT()?` · ${freightT()} t freight`:''}</span></div><div class="track"><i style="width:${fuelPct}%"></i></div></div>
+      <div class="meters"><div class="meter ${fuelPct>95?'low':''}"><div class="lbl"><span>Hold ${massT().toFixed(0)}/${S.hold} t${freightT()?`, ${freightT()} t freight`:''}</span></div><div class="track"><i style="width:${fuelPct}%"></i></div></div>
         <div class="meter hull ${S.hull<35?'low':''}"><div class="lbl"><span></span><span>Hull ${S.hull}</span></div><div class="track"><i style="width:${S.hull}%"></i></div></div></div>
-      <div class="fuelline"><span>Free ${tons(Math.max(0,freeT()))}${S.berths?` · berths ${paxN()}/${S.berths}`:''}</span><span title="Cash + savings + fleet + cargo at cost − debt − loans">${gl('fund','Fund')} ${usd(net()+cargoCost())}</span></div>
+      <div class="fuelline"><span>Free ${tons(Math.max(0,freeT()))}${S.berths?`, berths ${paxN()}/${S.berths}`:''}</span><span title="Cash + savings + fleet + cargo at cost − debt − loans">${gl('fund','Fund')} ${usd(net()+cargoCost())}</span></div>
       <div class="navrow">
         <button class="navbtn" type="button" data-p="trades">Trades<small>${(()=>{const n=headlines().filter(h=>h.type==='now').length;return n?n+' headline'+(n>1?'s':''):'best picks';})()}</small></button>
         <button class="navbtn" type="button" data-p="freight">Freight<small>${act?act+' active':ch?ch+' offers':'contracts'}</small>${deliver||(ch&&S.cash<5e6)?'<span class="dot"></span>':''}</button>
-        <button class="navbtn" type="button" data-p="port">Port<small>${svcList(st).length?svcList(st).map(x=>SVC[x].split(' ')[0].toLowerCase()).join(' · '):st.sys==='sol'&&S.debt>0?'repay debt':'probe'}</small></button>
+        <button class="navbtn" type="button" data-p="port">Port<small>${svcList(st).length?svcList(st).map(x=>SVC[x].split(' ')[0].toLowerCase()).join(', '):st.sys==='sol'&&S.debt>0?'repay debt':'probe'}</small></button>
         <button class="navbtn" type="button" data-p="log">Log<small>acts ${S.acts.length}/${ACTS.length}</small></button>
       </div>
       <button class="btn big" type="button" id="m-move" ${S.over?'disabled':''}>${S.over?'Mission complete':'Move ›'}</button>
@@ -1415,33 +1416,33 @@ function pageShell(title,body,foot){
 function renderPage(){
   const p=ui.page;
   if(p==='trades'){const rows=bestTrades();
-    pageShell('Best trades',`<div class="card"><span class="eyebrow">Headlines · day ${S.day}</span>${newsHTML(headlines())}<p class="small muted" style="margin-top:8px">▲ shortage: the stop pays far more, sell there. ▼ glut: the stop sells cheap, buy there. Events last 2–4 days and can worsen, spread to a nearby stop or swing the other way.</p></div><p class="muted small"><b>Profit</b>: what the cargo earns after spreads, using your cash and hold. <b>Per day</b>: profit per day of travel; the list is sorted by it, because days cost interest. Destination prices are today's and move a little by arrival; star prices are reports, days old. Interest not included.</p>
-      ${rows.length?`<table><thead><tr><th>Buy here, sell at</th><th class="n">Qty</th><th class="n">Profit</th><th class="n">Per day</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="pick" data-i="${i}" tabindex="0"><td><b>${G(r.g).name}</b><span class="sub">→ ${ST(r.d).name} · ${r.days}d${r.lag?` · report ${r.lag}d old`:''}</span></td><td class="n">${amt(r.q,G(r.g))}</td><td class="n up">${usd(r.net)}</td><td class="n ${r.rank>0?'':'warn'}">${r.rank<0?'−':''}${usd(Math.abs(r.rank))}</td></tr>`).join('')}</tbody></table><p class="small muted">Tap a row to load the trade and set the destination.</p>`:'<p class="empty">No profitable trade from here with your cash and hold. Check Freight for a supply contract.</p>'}`);
+    pageShell('Best trades',`<div class="card"><span class="eyebrow">Headlines, day ${S.day}</span>${newsHTML(headlines())}<p class="small muted" style="margin-top:8px">▲ shortage: the stop pays far more, sell there. ▼ glut: the stop sells cheap, buy there. Events last 2–4 days and can worsen, spread to a nearby stop or swing the other way.</p></div><p class="muted small"><b>Profit</b>: what the cargo earns after spreads, using your cash and hold. <b>Per day</b>: profit per day of travel; the list is sorted by it, because days cost interest. Destination prices are today's and move a little by arrival; star prices are reports, days old. Interest not included.</p>
+      ${rows.length?`<table><thead><tr><th>Buy here, sell at</th><th class="n">Qty</th><th class="n">Profit</th><th class="n">Per day</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="pick" data-i="${i}" tabindex="0"><td><b>${G(r.g).name}</b><span class="sub">→ ${ST(r.d).name}, ${r.days}d${r.lag?`, report ${r.lag}d old`:''}</span></td><td class="n">${amt(r.q,G(r.g))}</td><td class="n up">${usd(r.net)}</td><td class="n ${r.rank>0?'':'warn'}">${r.rank<0?'−':''}${usd(Math.abs(r.rank))}</td></tr>`).join('')}</tbody></table><p class="small muted">Tap a row to load the trade and set the destination.</p>`:'<p class="empty">No profitable trade from here with your cash and hold. Check Freight for a supply contract.</p>'}`);
     document.querySelectorAll('tr.pick').forEach(tr=>{const goTo=()=>{const r=rows[+tr.dataset.i];sel=r.d;selGood=r.g;suggestQ=r.q;go('market');openTrade();};tr.addEventListener('click',goTo);tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goTo();}});});
   }
   else if(p==='freight'){
     const offers=openCharters();let body='';
     if(S.contract){const c=S.contract,g=G(c.good),here=S.loc===c.to,have=held(c.good)>=c.units-1e-9;
-      body+=`<div class="contract"><span class="eyebrow">Colony request · due day ${c.by}</span><p>${amt(c.units,g)} ${g.name} to <b>${ST(c.to).name}</b> for ${usd(c.unitUSD*c.units)}.</p><p class="small muted">Made at ${STATIONS.filter(s=>s.make.includes(g.id)).map(s=>short(s.name)).join(', ')}.</p><p class="small muted">In hold: ${qfmt(held(c.good))} / ${c.units}</p>${here?`<button class="btn" type="button" id="deliver" ${have?'':'disabled'}>Deliver</button>`:''}</div>`;}
-    const loadBar=`<div class="card"><span class="eyebrow">This trip's load</span><dl class="kv"><dt>Your cargo</dt><dd>${tons(massT()-freightT())}</dd><dt>Shipper freight</dt><dd>${tons(freightT())} · ${S.freight.length}/${FREIGHT_MAX} contracts</dd><dt>Free hold</dt><dd>${tons(Math.max(0,freeT()))} of ${S.hold} t</dd><dt>Passengers</dt><dd>${S.berths?`${paxN()} of ${S.berths} berths`:'no cabins (LEO shipyard)'}</dd></dl></div>`;
+      body+=`<div class="contract"><span class="eyebrow">Colony request, due day ${c.by}</span><p>${amt(c.units,g)} ${g.name} to <b>${ST(c.to).name}</b> for ${usd(c.unitUSD*c.units)}.</p><p class="small muted">Made at ${STATIONS.filter(s=>s.make.includes(g.id)).map(s=>short(s.name)).join(', ')}.</p><p class="small muted">In hold: ${qfmt(held(c.good))} / ${c.units}</p>${here?`<button class="btn" type="button" id="deliver" ${have?'':'disabled'}>Deliver</button>`:''}</div>`;}
+    const loadBar=`<div class="card"><span class="eyebrow">This trip's load</span><dl class="kv"><dt>Your cargo</dt><dd>${tons(massT()-freightT())}</dd><dt>Shipper freight</dt><dd>${tons(freightT())}, ${S.freight.length}/${FREIGHT_MAX} contracts</dd><dt>Free hold</dt><dd>${tons(Math.max(0,freeT()))} of ${S.hold} t</dd><dt>Passengers</dt><dd>${S.berths?`${paxN()} of ${S.berths} berths`:'no cabins (LEO shipyard)'}</dd></dl></div>`;
     body+=loadBar;
-    for(const c of S.freight)body+=`<div class="contract"><span class="eyebrow">Supply contract · due day ${c.by}</span><p>${c.tons} t ${G(c.good).name} to <b>${ST(c.to).name}</b>. Balance on delivery: ${usd(c.pay*.6)}.</p><p class="small ${S.day>=c.by?'warn':'muted'}">If it lapses, the ${usd(c.adv??c.pay*.4)} advance becomes debt.</p></div>`;
-    for(const g of S.pax)body+=`<div class="contract"><span class="eyebrow">Passengers · arrive by day ${g.by}</span><p>${g.kind} (${g.size}) to <b>${ST(g.to).name}</b>. Fare balance on arrival: ${usd(g.pay*.75)}.</p><p class="small ${S.day>=g.by?'warn':'muted'}">If they arrive late, the ${usd(g.adv)} deposit is refunded from your debt.</p></div>`;
+    for(const c of S.freight)body+=`<div class="contract"><span class="eyebrow">Supply contract, due day ${c.by}</span><p>${c.tons} t ${G(c.good).name} to <b>${ST(c.to).name}</b>. Balance on delivery: ${usd(c.pay*.6)}.</p><p class="small ${S.day>=c.by?'warn':'muted'}">If it lapses, the ${usd(c.adv??c.pay*.4)} advance becomes debt.</p></div>`;
+    for(const g of S.pax)body+=`<div class="contract"><span class="eyebrow">Passengers, arrive by day ${g.by}</span><p>${g.kind} (${g.size}) to <b>${ST(g.to).name}</b>. Fare balance on arrival: ${usd(g.pay*.75)}.</p><p class="small ${S.day>=g.by?'warn':'muted'}">If they arrive late, the ${usd(g.adv)} deposit is refunded from your debt.</p></div>`;
     body+=`<div><h3 style="font-size:18px">Supply contracts</h3><p class="small muted">Haul a shipper's cargo, already paid for: you only carry it. 40% paid on signing, the rest on delivery. Longer hauls pay more. Carry up to ${FREIGHT_MAX} at once, alongside your own cargo. Deliver within ${CONTRACT_DAYS} days or the advance becomes debt.</p></div>`;
     if(ST(S.loc).sys!=='sol')body+='<p class="empty">The star colonies do not post supply contracts yet.</p>';
     else if(!offers.length)body+='<p class="empty">No supply contracts left here today.</p>';
-    else body+=`<table><thead><tr><th>Haul</th><th class="n">Pays</th><th></th></tr></thead><tbody>${offers.map(c=>{const fits=c.tons<=freeT()+1e-9&&S.freight.length<FREIGHT_MAX;return `<tr><td><b>${c.tons} t ${G(c.good).name}</b><span class="sub">→ ${ST(c.to).name} · ${usd(c.pay/c.tons)}/t${c.to===sel?' · <span class="up">your next stop</span>':''}</span></td><td class="n">${usd(c.pay)}<span class="sub">${usd(c.pay*.4)} now</span></td><td class="n"><button class="btn ghost" type="button" data-ch="${c.n}" ${fits?'':'disabled'}>Sign</button></td></tr>`;}).join('')}</tbody></table>`;
+    else body+=`<table><thead><tr><th>Haul</th><th class="n">Pays</th><th></th></tr></thead><tbody>${offers.map(c=>{const fits=c.tons<=freeT()+1e-9&&S.freight.length<FREIGHT_MAX;return `<tr><td><b>${c.tons} t ${G(c.good).name}</b><span class="sub">→ ${ST(c.to).name}, ${usd(c.pay/c.tons)}/t${c.to===sel?', <span class="up">your next stop</span>':''}</span></td><td class="n">${usd(c.pay)}<span class="sub">${usd(c.pay*.4)} now</span></td><td class="n"><button class="btn ghost" type="button" data-ch="${c.n}" ${fits?'':'disabled'}>Sign</button></td></tr>`;}).join('')}</tbody></table>`;
     const po=paxOpen();
     body+=`<div><h3 style="font-size:18px">Passengers</h3><p class="small muted">Groups pay a fare: 25% when they board, 75% on arrival. They use berths, not hold space. Passenger cabins (+${CABIN_BERTHS} berths, ${usd(CABIN_PRICE)}) are fitted at the LEO shipyard. Late arrival refunds the deposit from your debt.</p></div>`;
     if(!po.length)body+='<p class="empty">No passengers waiting here today.</p>';
-    else body+=`<table><thead><tr><th>Group</th><th class="n">Fare</th><th></th></tr></thead><tbody>${po.map(g=>{const ok=S.berths&&g.size<=berthsFree();return `<tr><td><b>${g.kind} (${g.size})</b><span class="sub">→ ${ST(g.to).name} · ${g.days}d${g.to===sel?' · <span class="up">your next stop</span>':''}</span></td><td class="n">${usd(g.pay)}<span class="sub">${usd(g.pay*.25)} now</span></td><td class="n"><button class="btn ghost" type="button" data-px="${g.n}" ${ok?'':'disabled'}>${S.berths?'Board':'No cabins'}</button></td></tr>`;}).join('')}</tbody></table>`;
+    else body+=`<table><thead><tr><th>Group</th><th class="n">Fare</th><th></th></tr></thead><tbody>${po.map(g=>{const ok=S.berths&&g.size<=berthsFree();return `<tr><td><b>${g.kind} (${g.size})</b><span class="sub">→ ${ST(g.to).name}, ${g.days}d${g.to===sel?', <span class="up">your next stop</span>':''}</span></td><td class="n">${usd(g.pay)}<span class="sub">${usd(g.pay*.25)} now</span></td><td class="n"><button class="btn ghost" type="button" data-px="${g.n}" ${ok?'':'disabled'}>${S.berths?'Board':'No cabins'}</button></td></tr>`;}).join('')}</tbody></table>`;
     pageShell('Freight',body);
     document.querySelectorAll('[data-px]').forEach(b=>b.addEventListener('click',()=>{const g=po.find(o=>o.n===+b.dataset.px);if(g&&boardPax(g))render();}));
     const d=$('#deliver');if(d)d.addEventListener('click',()=>{const c=S.contract,g=G(c.good);removeCargo(c.good,c.units);const pay=c.unitUSD*c.units;S.cash+=pay;log(`Colony request filled: ${amt(c.units,g)} ${g.name}. Paid ${usd(pay)}.`,'good');sfx('money_in');S.contract=null;gainRep(S.loc,15);save();render();});
     document.querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',()=>{const c=offers.find(o=>o.n===+b.dataset.ch);if(c&&signCharter(c)){if(!sel)sel=c.to;render();}}));
   }
   else if(p==='port'){
-    const st=ST(S.loc);let body=`<div class="card"><span class="eyebrow">Your probe</span><dl class="kv"><dt>Hold</dt><dd>${massT().toFixed(1)} / ${S.hold} t</dd><dt>Passenger berths</dt><dd>${S.berths?`${paxN()} / ${S.berths}`:'none'}</dd><dt>Storm shelter</dt><dd>${S.shield?'fitted':'none'}</dd><dt>Hull</dt><dd>${S.hull}${S.plate?' · plated':''}</dd><dt>Insurance</dt><dd>${insured()?`to day ${S.policy.until}`:'none'}</dd></dl></div>`;
+    const st=ST(S.loc);let body=`<div class="card"><span class="eyebrow">Your probe</span><dl class="kv"><dt>Hold</dt><dd>${massT().toFixed(1)} / ${S.hold} t</dd><dt>Passenger berths</dt><dd>${S.berths?`${paxN()} / ${S.berths}`:'none'}</dd><dt>Storm shelter</dt><dd>${S.shield?'fitted':'none'}</dd><dt>Hull</dt><dd>${S.hull}${S.plate?', plated':''}</dd><dt>Insurance</dt><dd>${insured()?`to day ${S.policy.until}`:'none'}</dd></dl></div>`;
     const standingCard=`<div class="card"><h3 style="font-size:18px">Colony standing</h3><p class="small muted">Sell colonies the goods they want, deliver supply contracts and requests, and deal straight with inspectors.</p><ul class="standing">${STATIONS.map(s=>`<li class="${s.id===S.loc?'here':''}"><span>${short(s.name)}</span><span class="track"><i style="width:${repOf(s.id)}%"></i></span><span class="mono small">${repTier(s.id)}</span></li>`).join('')}</ul><p class="small muted">Known: +1% on wanted goods. Trusted: +3%, half the inspections. Partner: +5%, supply contracts +15%, no inspections.</p></div>`;
     const wires=[];
     if(canRepayDebt()&&S.debt>0){const max=Math.floor(Math.min(S.debt,S.cash)),keep=max;
@@ -1454,18 +1455,18 @@ function renderPage(){
       body+=`<div class="card"><h3 style="font-size:18px">Shipyard</h3><div class="trade-row"><span>Hold module +40 t <span class="sub">module ${S.mods+1}</span></span><button class="btn" type="button" id="mod-b" ${S.cash<price?'disabled':''}>${usd(price)}</button></div><div class="trade-row"><span>Passenger cabins +${CABIN_BERTHS} berths <span class="sub">${S.berths?`${S.berths} berths fitted`:'carry passenger groups for fares'}</span></span><button class="btn" type="button" id="cab-b" ${S.berths>=CABIN_BERTHS*CABIN_MAX||S.cash<CABIN_PRICE?'disabled':''}>${S.berths>=CABIN_BERTHS*CABIN_MAX?'Full':usd(CABIN_PRICE)}</button></div><div class="trade-row"><span>Storm shelter <span class="sub">water-jacket radiation shielding</span></span><button class="btn ${S.shield?'ghost':''}" type="button" id="sh-b" ${S.shield||S.cash<8e6?'disabled':''}>${S.shield?'Fitted':usd(8e6)}</button></div></div>`;
       wires.push(()=>{$('#mod-b').addEventListener('click',()=>{S.cash-=price;S.mods++;S.hold+=40;sfx('upgrade');log(`Installed hold module ${S.mods}. Hold ${S.hold} t.`,'good');save();render();});$('#sh-b').addEventListener('click',()=>{S.cash-=8e6;S.shield=true;sfx('upgrade');log('Fitted a storm shelter.','good');save();render();});$('#cab-b').addEventListener('click',()=>{buyCabins();render();});});}
     if(st.svc.includes('repair')){const need=100-S.hull,per=150000,aff=Math.min(need,Math.floor(S.cash/per));
-      body+=`<div class="card"><h3 style="font-size:18px">Repair dock</h3><div class="trade-row"><span>${need?`${need} points to full · ${usd(per)} each`:'Hull at full strength.'}</span><button class="btn" type="button" id="rep-b" ${aff<1?'disabled':''}>Repair${aff?' '+aff:''}</button></div></div>`;
+      body+=`<div class="card"><h3 style="font-size:18px">Repair dock</h3><div class="trade-row"><span>${need?`${need} points to full, ${usd(per)} each`:'Hull at full strength.'}</span><button class="btn" type="button" id="rep-b" ${aff<1?'disabled':''}>Repair${aff?' '+aff:''}</button></div></div>`;
       wires.push(()=>$('#rep-b').addEventListener('click',()=>{S.cash-=aff*per;S.hull+=aff;sfx('upgrade');log(`Repaired ${aff} hull points for ${usd(aff*per)}.`,'good');save();render();}));}
     body+=standingCard;
     body+=`<p class="small"><button class="linkbtn" type="button" id="upg-b">Upgrades: everything you can fit, in one list</button></p>`;wires.push(()=>$('#upg-b').addEventListener('click',openUpgrades));
-    body+=`<p class="small muted">Where to find services: banks at LEO (Halyard), Gateway (EDSD) and ILRS (Guanghan) · STA Treasury at every Solar System stop · shipyard and passenger cabins at LEO · repair at LEO, Gateway, Utopia and Proxima · insurance at Gateway · hull plating at Utopia · warehouse at Ceres · fork foundry at Psyche.</p>`;
+    body+=`<p class="small muted">Where to find services: banks at LEO (Halyard), Gateway (EDSD) and ILRS (Guanghan), STA Treasury at every Solar System stop, shipyard and passenger cabins at LEO, repair at LEO, Gateway, Utopia and Proxima, insurance at Gateway, hull plating at Utopia, warehouse at Ceres, fork foundry at Psyche.</p>`;
     body+=`<button class="linkbtn" type="button" id="endrun">End the mission and fork now</button>`;
-    pageShell(`Port · ${short(st.name)}`,body);wires.forEach(w=>w());
+    pageShell(`Port: ${short(st.name)}`,body);wires.forEach(w=>w());
     $('#endrun').addEventListener('click',()=>openSheet({eyebrow:'End mission',title:'Fork now?',body:`<p>Your replication fund is cash plus STA Treasury savings plus your fleet forks, minus the commissioning debt and bank loans: ${usd(net())}. Fleet forks count at their build cost less wear (${usd(fleetValue())} now) and keep running under their own names. Unsold or stored cargo does not count.</p>`,actions:[{label:'End and fork',kind:'warnb',fn:()=>{closeSheet();finish('closed');}},{label:'Keep playing',kind:'ghost',fn:()=>{closeSheet();render();}}]}));
   }
-  else if(p==='log'){pageShell('Mission log',`<div class="card"><span class="eyebrow">Mission acts · ${S.acts.length} of ${ACTS.length}</span><ul class="acts">${ACTS.map(a=>{const d=S.acts.includes(a.id);return `<li class="${d?'done':''}"><span class="tick">${d?'✓':a.icon}</span><span><b>${a.name}</b><span class="sub">${a.goal}</span></span></li>`;}).join('')}</ul></div><ul class="log">${S.log.map(l=>`<li class="${l.kind}"><span class="mono">Day ${l.day}</span><span>${l.text}</span></li>`).join('')}</ul>`);}
+  else if(p==='log'){pageShell('Mission log',`<div class="card"><span class="eyebrow">Mission acts, ${S.acts.length} of ${ACTS.length}</span><ul class="acts">${ACTS.map(a=>{const d=S.acts.includes(a.id);return `<li class="${d?'done':''}"><span class="tick">${d?'✓':a.icon}</span><span><b>${a.name}</b><span class="sub">${a.goal}</span></span></li>`;}).join('')}</ul></div><ul class="log">${S.log.map(l=>`<li class="${l.kind}"><span class="mono">Day ${l.day}</span><span>${l.text}</span></li>`).join('')}</ul>`);}
   else if(p==='records'){const a=records();
-    pageShell('Records',a.length?`<table><thead><tr><th>Mission</th><th class="n">Days</th><th class="n">Fund</th></tr></thead><tbody>${a.map(r=>`<tr><td>${r.mode==='beginner'?'Beginner':r.mode==='daily'?'Daily · '+r.seed.slice(6):'Free mission'}<span class="sub">${r.date}${r.acts!=null?` · acts ${r.acts}/${ACTS.length}`:''}</span></td><td class="n">${r.total}</td><td class="n">${usd(r.score)}</td></tr>`).join('')}</tbody></table><p class="small muted">Stored in this browser only.</p>`:'<p class="empty">No forks yet. Finish a mission to post a replication fund.</p>');}
+    pageShell('Records',a.length?`<table><thead><tr><th>Mission</th><th class="n">Days</th><th class="n">Fund</th></tr></thead><tbody>${a.map(r=>`<tr><td>${r.mode==='beginner'?'Beginner':r.mode==='daily'?'Daily, '+r.seed.slice(6):'Free mission'}<span class="sub">${r.date}${r.acts!=null?`, acts ${r.acts}/${ACTS.length}`:''}</span></td><td class="n">${r.total}</td><td class="n">${usd(r.score)}</td></tr>`).join('')}</tbody></table><p class="small muted">Stored in this browser only.</p>`:'<p class="empty">No forks yet. Finish a mission to post a replication fund.</p>');}
   else if(p==='codex'){pageShell('Codex',codexHTML());}
 }
 
@@ -1479,14 +1480,14 @@ function openTrade(){
     const band=PBAND[o.role],sx=starX(st,o.role),lo=BASE[g.id]*band[0]*sx*g.kg,hi=BASE[g.id]*band[1]*sx*g.kg;
     const today=o.ev?(o.ev.up?`shortage ×${o.ev.m.toFixed(1)}`:`glut ×${o.ev.m.toFixed(2)}`):S.news&&S.news.good===selGood?(S.news.spike?'shortage':'dumped'):o.pos==null?'':o.pos<.34?'low':o.pos>.66?'high':'mid';
     const why=o.ev?`${o.ev.head}. ${o.ev.up?'Prices are far above normal: a good place to sell.':'Prices are far below normal: a good place to buy.'}`:o.role==='make'?'Made here, so it sells cheap.':o.role==='want'?`In demand here, so it pays well${sx>1?', and star colonies pay extra for imports':''}.`:'Neither made nor wanted here: middle prices.';
-    return {title:g.name,eyebrow:`${st.name} · ${LOT[g.unit]}`,headRight:`<span class="mono" style="font-size:20px">${usd(o.local)}</span>`,rebuild:null,
-      body:`${guideStep()&&selGood===GUIDE.g&&guideStep()!=='move'?`<p class="guide-note small">👉 ${guideStep()==='buy'?'Tap <b>Max</b> to fill your hold.':'Tap <b>All</b> to sell it all.'}</p>`:''}<p class="small">${why}</p><dl class="kv"><dt>Usual here</dt><dd>${usd(lo)}–${usd(hi)}${today?` · ${today} today`:''}</dd><dt>Buy price</dt><dd>${usd(bp)}</dd><dt>Sell price</dt><dd>${usd(sp)}</dd>${rb>0?`<dt>Standing bonus</dt><dd class="up">+${Math.round(rb*100)}% · ${repTier(S.loc)}</dd>`:''}<dt>In hold</dt><dd>${qfmt(h)}${c&&c.q?` · avg ${usd(c.cost/c.q)}`:''}</dd><dt>Station stock</dt><dd>${o.stock?qfmt(o.stock):'sold out today'}</dd><dt>Can buy</dt><dd>${maxBuy}${!o.stock&&o.sells?' · new stock on your next visit':''}</dd><dt>Mass per lot</dt><dd>${g.kg>=1000?'1 t':g.kg+' kg'}</dd></dl>
+    return {title:g.name,eyebrow:`${st.name}, ${LOT[g.unit]}`,headRight:`<span class="mono" style="font-size:20px">${usd(o.local)}</span>`,rebuild:null,
+      body:`${guideStep()&&selGood===GUIDE.g&&guideStep()!=='move'?`<p class="guide-note small">👉 ${guideStep()==='buy'?'Tap <b>Max</b> to fill your hold.':'Tap <b>All</b> to sell it all.'}</p>`:''}<p class="small">${why}</p><dl class="kv"><dt>Usual here</dt><dd>${usd(lo)}–${usd(hi)}${today?`, ${today} today`:''}</dd><dt>Buy price</dt><dd>${usd(bp)}</dd><dt>Sell price</dt><dd>${usd(sp)}</dd>${rb>0?`<dt>Standing bonus</dt><dd class="up">+${Math.round(rb*100)}%, ${repTier(S.loc)}</dd>`:''}<dt>In hold</dt><dd>${qfmt(h)}${c&&c.q?`, avg ${usd(c.cost/c.q)}`:''}</dd><dt>Station stock</dt><dd>${o.stock?qfmt(o.stock):'sold out today'}</dd><dt>Can buy</dt><dd>${maxBuy}${!o.stock&&o.sells?', new stock on your next visit':''}</dd><dt>Mass per lot</dt><dd>${g.kg>=1000?'1 t':g.kg+' kg'}</dd></dl>
         ${g.restricted?'<p class="small" style="color:#c9b9a8">Export controlled: non-dollar stations may inspect it.</p>':''}${g.perish?'<p class="small" style="color:#c9b9a8">Perishable: loses 3% per travel day.</p>':''}
         <div class="trade-row"><input type="range" id="qty-r" min="0" max="${mx}" value="${q0}" aria-label="Quantity"><input type="number" id="qty" min="0" max="${mx}" value="${q0}" aria-label="Quantity"></div><p class="small mono" id="qty-note"></p>
         <div class="grid2"><button class="btn ghost" type="button" id="b-max" ${maxBuy<1?'disabled':''}>Max (${maxBuy})</button><button class="btn ghost" type="button" id="b-all" ${h<=0?'disabled':''}>All (${qfmt(h)})</button></div>`,
       actions:[{label:'Buy',fn:()=>buy(selGood,qv())},{label:'Sell',kind:'warnb',fn:()=>sell(selGood,qv())}],
       wire:()=>{const upd=()=>{const n=qv(),bb=document.querySelectorAll('#sh-acts button');bb[0].disabled=n<1||n>maxBuy;bb[1].disabled=n<1||n>sellMax;
-          const pl=c&&c.q&&n<=h?` · sale P/L ${(sp-c.cost/c.q)*n>=0?'+':'−'}${usd(Math.abs((sp-c.cost/c.q)*n))}`:'';$('#qty-note').textContent=`${n} × ${usd(bp)} = ${usd(n*bp)} · +${tons(n*perT)}${pl}`;};
+          const pl=c&&c.q&&n<=h?`, sale P/L ${(sp-c.cost/c.q)*n>=0?'+':'−'}${usd(Math.abs((sp-c.cost/c.q)*n))}`:'';$('#qty-note').textContent=`${n} × ${usd(bp)} = ${usd(n*bp)}, +${tons(n*perT)}${pl}`;};
         $('#qty-r').addEventListener('input',e=>{$('#qty').value=e.target.value;upd();});$('#qty').addEventListener('input',e=>{$('#qty-r').value=e.target.value;upd();});
         $('#b-max').addEventListener('click',()=>buy(selGood,maxBuy));$('#b-all').addEventListener('click',()=>sell(selGood,h));upd();
         if(guideStep()&&selGood===GUIDE.g){const t=$(guideStep()==='buy'?'#b-max':guideStep()==='sell'?'#b-all':null);if(t)t.classList.add('guide-hl');}}};};
@@ -1518,24 +1519,24 @@ function compareBody(){
     .filter(Boolean).sort((a,b)=>(b.p.ok-a.p.ok)||(b.shown-a.shown)||(b.per-a.per));
   const top=Math.max(0,...rows.filter(r=>r.p.ok).map(r=>r.per)),bestId=ref?(rows.find(r=>r.p.ok&&r.pd>0)||{}).s:null;
   const li=rows.map(r=>{const {s,p}=r,best=bestId&&s.id===bestId.id,ghl=guideStep()==='move'&&s.id===GUIDE.d&&gid===GUIDE.g;
-      const prof=!ref?'–':beg?(r.pd>=0?'+':'−')+usd(Math.abs(r.pd)):(r.mg>=0?'+':'−')+Math.abs(Math.round(r.mg*100))+'%'+(p.days>1?` · ${r.shown<0?'−':''}${Math.abs(r.shown)}%/day`:'');
+      const prof=!ref?'–':beg?(r.pd>=0?'+':'−')+usd(Math.abs(r.pd)):(r.mg>=0?'+':'−')+Math.abs(Math.round(r.mg*100))+'%'+(p.days>1?`, ${r.shown<0?'−':''}${Math.abs(r.shown)}%/day`:'');
       const w=top>0&&r.per>0?Math.max(4,Math.round(r.per/top*100)):0;
-      return `<li><button type="button" class="cmp-row${best?' best':''}${p.ok?'':' off'}${ghl?' guide-hl':''}" data-id="${s.id}"><span class="cmp-nm"><b class="${s.sys==='star'?'st':''}">${short(s.name)}</b>${best?`<i class="cmp-tag">${beg?'Best':'Best per day'}</i>`:''}${r.want?'<i class="cmp-want">wants it</i>':''}${impTag(s.id,gid)}${ghl?'<i class="cmp-want">👉 sell here</i>':''}</span><span class="cmp-days">${p.days} ${p.days>1?'days':'day'}${p.lag?` · report ${p.lag}d old`:''}</span><span class="cmp-px">sells ${usd(r.st)}</span><span class="cmp-pf ${!ref?'':r.pd>0?'up':'dn'}">${prof}</span><span class="cmp-bar"><i style="width:${w}%"></i></span></button></li>`;}).join('');
-  const refLine=h?`You hold ${qfmt(h)} · paid ${usd(basis)} a lot`:bh?`Buy here at ${short(ST(S.loc).name)}: <b class="up">${usd(bh)}</b> a lot`:`Not sold here today: showing what each stop pays.`;
+      return `<li><button type="button" class="cmp-row${best?' best':''}${p.ok?'':' off'}${ghl?' guide-hl':''}" data-id="${s.id}"><span class="cmp-nm"><b class="${s.sys==='star'?'st':''}">${short(s.name)}</b>${best?`<i class="cmp-tag">${beg?'Best':'Best per day'}</i>`:''}${r.want?'<i class="cmp-want">wants it</i>':''}${impTag(s.id,gid)}${ghl?'<i class="cmp-want">👉 sell here</i>':''}</span><span class="cmp-days">${p.days} ${p.days>1?'days':'day'}${p.lag?`, report ${p.lag}d old`:''}</span><span class="cmp-px">sells ${usd(r.st)}</span><span class="cmp-pf ${!ref?'':r.pd>0?'up':'dn'}">${prof}</span><span class="cmp-bar"><i style="width:${w}%"></i></span></button></li>`;}).join('');
+  const refLine=h?`You hold ${qfmt(h)}, paid ${usd(basis)} a lot`:bh?`Buy here at ${short(ST(S.loc).name)}: <b class="up">${usd(bh)}</b> a lot`:`Not sold here today: showing what each stop pays.`;
   return `<p class="cmp-lbl">Compare one good</p><div class="cmp-chips" role="group" aria-label="Good">${chips}</div><p class="small cmp-ref">${refLine}</p><ul class="cmp">${li}</ul>
     <p class="small muted" style="margin-top:8px">${ref?`Profit per lot after spreads${beg?'':', as a percent'}, at today's prices${beg?'':', ranked by profit per day of travel'}.`:'Sell prices per lot after spreads, at today\'s prices.'} Tap a stop for interest, freight and Jump.</p>`;
 }
 function openMove(){
   const build=()=>{
-    const stop=s=>{const isHere=s.id===S.loc,p=isHere?null:plan(s.id);const svc=svcList(s).map(x=>SVC[x]).join(' · ');
+    const stop=s=>{const isHere=s.id===S.loc,p=isHere?null:plan(s.id);const svc=svcList(s).map(x=>SVC[x]).join(', ');
       const drops=S.freight.filter(c=>c.to===s.id).length+(S.contract&&S.contract.to===s.id?1:0),grp=S.pax.filter(g=>g.to===s.id).length;
-      const due=[drops?`📦 ${drops} drop-off${drops>1?'s':''}`:'',grp?`🧑‍🚀 ${grp} group${grp>1?'s':''}`:''].filter(Boolean).join(' · ');
+      const due=[drops?`📦 ${drops} drop-off${drops>1?'s':''}`:'',grp?`🧑‍🚀 ${grp} group${grp>1?'s':''}`:''].filter(Boolean).join(', ');
       const ghl=guideStep()==='move'&&s.id===GUIDE.d;
       const cost=isHere?'you are here':`${p.days} ${p.days>1?'days':'day'}`;
-      return `<li><button class="stop${s.sys==='star'?' star':''}${isHere?' here':''}${p&&!p.ok?' off':''}${ghl?' guide-hl':''}" type="button" data-id="${s.id}" ${isHere?'disabled':''}><i></i><span class="nm"><b>${short(s.name)}</b><span>${[due?`<b class="due">${due}</b>`:'',ghl?'<b class="due">👉 sell here</b>':'',evTag(s.id),svc||(s.sys==='star'?s.place.split(' · ')[1]:'')].filter(Boolean).join(' · ')}</span></span><span class="cost">${cost}</span></button></li>`;};
+      return `<li><button class="stop${s.sys==='star'?' star':''}${isHere?' here':''}${p&&!p.ok?' off':''}${ghl?' guide-hl':''}" type="button" data-id="${s.id}" ${isHere?'disabled':''}><i></i><span class="nm"><b>${short(s.name)}</b><span>${[due?`<b class="due">${due}</b>`:'',ghl?'<b class="due">👉 sell here</b>':'',evTag(s.id),svc||(s.sys==='star'?s.place.split(', ')[1]:'')].filter(Boolean).join(', ')}</span></span><span class="cost">${cost}</span></button></li>`;};
     const note=`<p class="small muted" style="margin-bottom:8px">Travel is free. Each day in transit adds interest and moves the markets.</p>`;
-    const list=note+`<ul class="line"><h4>Solar System · 1 day a trip</h4>${STATIONS.filter(s=>s.sys==='sol').map(stop).join('')}${isBeginner()?'<p class="small muted">Star colonies open up in full missions.</p>':`<h4>Interstellar · longer trips, bigger prices</h4>${STATIONS.filter(s=>s.sys==='star').map(stop).join('')}`}</ul>`;
-    return {title:'Move',eyebrow:`Day ${S.day} of ${S.total} · ${usd(S.cash)} cash`,rebuild:null,
+    const list=note+`<ul class="line"><h4>Solar System: 1 day a trip</h4>${STATIONS.filter(s=>s.sys==='sol').map(stop).join('')}${isBeginner()?'<p class="small muted">Star colonies open up in full missions.</p>':`<h4>Interstellar: longer trips, bigger prices</h4>${STATIONS.filter(s=>s.sys==='star').map(stop).join('')}`}</ul>`;
+    return {title:'Move',eyebrow:`Day ${S.day} of ${S.total}, ${usd(S.cash)} cash`,rebuild:null,
       headRight:`<div class="toggle" role="group" aria-label="View"><button type="button" data-v="list" aria-pressed="${ui.moveView==='list'}">List</button><button type="button" data-v="compare" aria-pressed="${ui.moveView==='compare'}">Compare</button><button type="button" data-v="chart" aria-pressed="${ui.moveView==='chart'}">Chart</button></div>`,
       body:ui.moveView==='list'?list:ui.moveView==='compare'?compareBody():mapSVG()+'<p class="small" style="color:#c9b9a8">Log scale from Earth. Tap a station.</p>',
       wire:sh=>{sh.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{ui.moveView=b.dataset.v;openSheet(build());}));
@@ -1552,7 +1553,7 @@ function launchCard(dest,p){const d=ST(dest),arrive=S.day+p.days,left=S.total-ar
   if(S.rules&&S.rules.lane){const k=[S.loc,dest].sort().join('-'),n=(S.lane||[]).filter(x=>x===k).length;if(n>=LANE.legs-1)risks.push(`you have flown this pair ${n} time${n>1?'s':''} running: KESTREL may be waiting`);}
   const rDay=Math.max(1,S.day-p.lag),rep=market(S.seed,rDay,dest);let hn=0,hq=0;for(const g of goodsFor()){const h=held(g.id),t=rep[g.id];if(!h||!t)continue;const sp=g.perish?Math.pow(1-g.perish,p.days):1;hn+=h*(sellAt(dest,t.local,rDay,g.id)*sp-S.cargo[g.id].cost/h);hq+=h;}
   if(left<0)return '';
-  return `<div class="card launch"><h3 style="font-size:18px">Launch card · ${short(d.name)}</h3><dl class="kv"><dt>You arrive</dt><dd>day ${arrive} of ${S.total}${left>0?` · ${left} day${left>1?'s':''} left after`:' · the last day'}</dd>
+  return `<div class="card launch"><h3 style="font-size:18px">Launch card: ${short(d.name)}</h3><dl class="kv"><dt>You arrive</dt><dd>day ${arrive} of ${S.total}${left>0?`, ${left} day${left>1?'s':''} left after`:', the last day'}</dd>
     <dt>Price report</dt><dd>${p.lag}d old: prices there have moved since</dd>
     <dt>Best load from here</dt><dd>${hq?`what you hold: ${hn>=0?'+':'−'}${usd(Math.abs(hn))} (${usd(Math.abs(hn)/p.days)} a day)`:best?`${qfmt(best.q)} ${G(best.g).name}: +${usd(best.net)} (${usd(best.per)} a day)`:'nothing you can buy here pays on this trip'}</dd>
     ${risks.length?`<dt>Watch out</dt><dd class="warn">${risks.join('; ')}</dd>`:''}</dl></div>`;}
@@ -1561,16 +1562,16 @@ function openRoute(dest){
   const build=()=>{const d=ST(dest),p=plan(dest),m=S.mkt.data,rDay=Math.max(1,S.day-p.lag),rep=market(S.seed,rDay,dest);
     const rows=goodsFor().map(g=>{const there=rep[g.id],here=m[g.id],h=held(g.id);if(!there||(!h&&!(here&&here.stock)))return '';
       const st=sellAt(dest,there.local,rDay,g.id),bh=here&&here.stock?buyAt(S.loc,here.local):null,basis=h?S.cargo[g.id].cost/h:null,ref=h?basis:bh,mg=ref?(st-ref)/ref:null,pd=ref?st-ref:null;
-      return `<tr><td>${g.name}${impTag(dest,g.id)}${h?`<span class="sub">${qfmt(h)} held · paid ${usd(basis)}</span>`:''}</td><td class="n">${bh?usd(bh):'–'}</td><td class="n">${usd(st)}</td><td class="n ${mg>0?'up':'dn'}">${mg===null?'–':isBeginner()?(pd>=0?'+':'−')+usd(Math.abs(pd)):(mg>=0?'+':'−')+Math.abs(Math.round(mg*100))+'%'}</td></tr>`;}).join('');
+      return `<tr><td>${g.name}${impTag(dest,g.id)}${h?`<span class="sub">${qfmt(h)} held, paid ${usd(basis)}</span>`:''}</td><td class="n">${bh?usd(bh):'–'}</td><td class="n">${usd(st)}</td><td class="n ${mg>0?'up':'dn'}">${mg===null?'–':isBeginner()?(pd>=0?'+':'−')+usd(Math.abs(pd)):(mg>=0?'+':'−')+Math.abs(Math.round(mg*100))+'%'}</td></tr>`;}).join('');
     const dueHere=S.freight.filter(c=>c.to===dest).reduce((a,c)=>a+c.pay*.6,0)+S.pax.filter(g=>g.to===dest).reduce((a,g)=>a+g.pay*.75,0);
     const launch=p.inter&&p.ok?launchCard(dest,p):'';
     return {title:d.name,eyebrow:d.place,rebuild:()=>build(),
       
-      body:`${guideStep()==='move'&&dest===GUIDE.d?'<p class="guide-note small">👉 Tap <b>Jump</b> to fly here.</p>':''}${launch}<dl class="kv"><dt>Travel</dt><dd>${p.days} ${p.days>1?'days':'day'}${p.inter?` · ${ly(S.loc,dest).toFixed(2)} ly`:''}</dd>
+      body:`${guideStep()==='move'&&dest===GUIDE.d?'<p class="guide-note small">👉 Tap <b>Jump</b> to fly here.</p>':''}${launch}<dl class="kv"><dt>Travel</dt><dd>${p.days} ${p.days>1?'days':'day'}${p.inter?`, ${ly(S.loc,dest).toFixed(2)} ly`:''}</dd>
         <dt>Interest in transit</dt><dd>${usd(p.interest)}</dd><dt>Price report</dt><dd>${p.lag?`${p.lag}d old`:'live'}</dd>${dueHere?`<dt>Freight and fares due</dt><dd class="up">+${usd(dueHere)}</dd>`:''}</dl>
         ${p.ok?'':`<p class="small warn">Cannot jump: ${p.reasons.join('; ')}.${S.total-S.day<1?' End the mission from the Port screen.':''}</p>`}
         ${rows?`<table><thead><tr><th>Cargo</th><th class="n">Buy here</th><th class="n">Sell at ${short(d.name)}</th><th class="n">${isBeginner()?'Profit a lot':'Profit'}</th></tr></thead><tbody>${rows}</tbody></table><p class="small" style="color:#c9b9a8">Prices are per lot, after spreads. Profit compares the price at ${short(d.name)} with the price here, or with what you paid for cargo you hold${isBeginner()?'':', as a percent'}. Prices are today's; they drift a little by arrival. Trades ranks the best picks.</p>`:''}`,
-      actions:[{label:p.ok?`${p.inter?'Commit':'Jump'} · ${p.days} ${p.days>1?'days':'day'}`:'Jump',fn:jump,disabled:!p.ok||S.over},{label:'‹ All stops',kind:'ghost',fn:()=>{flashMsg='';openMove();}}],
+      actions:[{label:p.ok?`${p.inter?'Commit':'Jump'}: ${p.days} ${p.days>1?'days':'day'}`:'Jump',fn:jump,disabled:!p.ok||S.over},{label:'‹ All stops',kind:'ghost',fn:()=>{flashMsg='';openMove();}}],
       wire:sh=>{if(guideStep()==='move'&&dest===GUIDE.d){const j=sh.querySelector('#sh-acts button');if(j)j.classList.add('guide-hl');}}};};
   flashMsg='';openSheet(build());
 }
@@ -1583,7 +1584,7 @@ function codexHTML(){
   return `<div class="codex" style="display:grid;gap:18px">
   ${glossCodexHTML()}
   ${tipsCodexHTML()}
-  <div><h3>Credits</h3><p>Designed and built by <b>Jason Von Holmes</b>. <a href="https://jvholmes87.github.io/" target="_blank" rel="noopener">See his portfolio</a> (opens in a new tab).</p><p class="small" style="margin:10px 0 4px">Sound effects are made in code with <a href="https://github.com/KilledByAPixel/ZzFX" target="_blank" rel="noopener">ZzFX</a> by Frank Force (MIT License).</p><p class="small" style="margin:10px 0 4px"><b>Tester credits</b></p>${TESTER_CREDITS.length?`<ul>${TESTER_CREDITS.map(t=>`<li><b>${t.callsign}</b> · ${t.what} (${t.build})</li>`).join('')}</ul>`:'<p class="small muted">Playtesters whose feedback makes it into the game are listed here by callsign.</p>'}</div>
+  <div><h3>Credits</h3><p>Designed and built by <b>Jason Von Holmes</b>. <a href="https://jvholmes87.github.io/" target="_blank" rel="noopener">See his portfolio</a> (opens in a new tab).</p><p class="small" style="margin:10px 0 4px">Sound effects are made in code with <a href="https://github.com/KilledByAPixel/ZzFX" target="_blank" rel="noopener">ZzFX</a> by Frank Force (MIT License).</p><p class="small" style="margin:10px 0 4px"><b>Tester credits</b></p>${TESTER_CREDITS.length?`<ul>${TESTER_CREDITS.map(t=>`<li><b>${t.callsign}</b>, ${t.what} (${t.build})</li>`).join('')}</ul>`:'<p class="small muted">Playtesters whose feedback makes it into the game are listed here by callsign.</p>'}</div>
   <div><h3>Story</h3><div style="display:grid;gap:8px">${STORY}</div><p class="small" style="margin-top:8px"><button class="linkbtn" type="button" onclick="showIntro(true)">Replay the boot log</button></p></div>
   <div><h3>Standing and acts</h3><ul>
     <li><b>Colony standing</b> runs 0–100 per station: Unknown, Known (20), Trusted (50), Partner (80). Selling a colony goods it wants earns up to 10 a sale and 16 a day; supply contracts earn 8, colony requests 15, a paid inspection 5. Refusing an inspector costs 8.</li>
@@ -1685,7 +1686,7 @@ function codexHTML(){
     const cv=document.createElement('canvas');cv.id='bgmap';cv.setAttribute('aria-hidden','true');
     const lab=document.createElement('div');lab.id='bglabels';
     const hint=document.createElement('div');hint.id='bghint';hint.textContent='Click a stop to plot a route';
-    const capL=document.createElement('div'),capR=document.createElement('div');capL.className=capR.className='bgcap';capL.textContent='Solar System · log scale from Earth';capR.textContent='Nearby stars · true directions';lab.appendChild(capL);lab.appendChild(capR);
+    const capL=document.createElement('div'),capR=document.createElement('div');capL.className=capR.className='bgcap';capL.textContent='Solar System, log scale from Earth';capR.textContent='Nearby stars, true directions';lab.appendChild(capL);lab.appendChild(capR);
     document.body.prepend(hint);document.body.prepend(lab);document.body.prepend(cv);
     const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'low-power'});R.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
     const scene=new T.Scene();scene.background=new T.Color(0x070d18);

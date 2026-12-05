@@ -49,10 +49,10 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 :root{color-scheme:dark;--deep:#070d18;--void:#0a1322;--panel:#101c30;--panel2:#16253e;--line:#2c4466;--ink:#f4efe4;--muted:#c9d1de;--amber:#f2a93b;--amber-ink:#1d1405;--ice:#86c9ea;--good:#6cc790;
-  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.6 var(--f-body)}
@@ -63,23 +63,23 @@ img{max-width:100%;height:auto;display:block}
 /* nav */
 .top{position:sticky;top:0;z-index:5;background:rgba(7,13,24,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 24px/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 24px/1 var(--f-display);letter-spacing:.02em}
 .brand img{width:34px;height:34px;border-radius:22%}.brand span{color:var(--amber)}
 .top nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
 .top nav a{color:var(--muted);text-decoration:none;font-size:15px}.top nav a:hover{color:var(--ink)}
-.top .play{background:var(--amber);color:var(--amber-ink);font:800 17px/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em;padding:10px 16px;border-radius:9px;text-decoration:none}
+.top .play{background:var(--amber);color:var(--amber-ink);font:800 17px/1 var(--f-display);letter-spacing:.04em;padding:10px 16px;border-radius:9px;text-decoration:none}
 @media (max-width:760px){.top nav{display:none}}
 .top .dl{color:var(--ink);text-decoration:none;font-size:15px}.top .play{white-space:nowrap}@media (max-width:420px){.top .wrap{gap:12px}.top .play{padding:9px 12px;font-size:15px}.brand{font-size:21px}}@media (min-width:761px){.top .dl{display:none}}
 @media (max-width:760px){.top .dl{margin-left:auto}}
 /* hero */
 .hero{padding:44px 0 28px;display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center}
 @media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:28px}}
-.eyebrow{font:500 12.5px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-h1{font:800 clamp(40px,6vw,60px)/.95 var(--f-display);text-transform:uppercase;letter-spacing:.01em;margin:10px 0 14px}
+.eyebrow{font:500 12.5px/1.3 var(--f-mono);color:var(--muted)}
+h1{font:800 clamp(40px,6vw,60px)/.95 var(--f-display);letter-spacing:.01em;margin:10px 0 14px}
 h1 span{color:var(--amber)}
 .lede{font-size:19px;color:var(--ink);max-width:34em;margin:0 0 20px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.btn{display:inline-grid;place-items:center;min-height:52px;padding:0 22px;border-radius:10px;font:800 20px/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
+.btn{display:inline-grid;place-items:center;min-height:52px;padding:0 22px;border-radius:10px;font:800 20px/1 var(--f-display);letter-spacing:.04em;text-decoration:none}
 .btn.primary{background:var(--amber);color:var(--amber-ink)}
 .btn.ghost{border:2px solid var(--muted);color:var(--ink)}
 .status{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--f-mono);color:var(--good);border:1px solid var(--good);border-radius:999px;padding:3px 12px}
@@ -87,13 +87,13 @@ h1 span{color:var(--amber)}
 .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 /* sections */
 section{padding:44px 0;border-top:1px solid var(--line)}
-h2{font:800 clamp(30px,4.5vw,40px)/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 8px}
+h2{font:800 clamp(30px,4.5vw,40px)/1 var(--f-display);letter-spacing:.02em;margin:0 0 8px}
 .sub{color:var(--muted);margin:0 0 22px;max-width:44em}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 @media (max-width:760px){.grid3,.grid2{grid-template-columns:1fr}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
-.card h3{font:800 22px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px}
+.card h3{font:800 22px/1.1 var(--f-display);letter-spacing:.02em;margin:0 0 6px}
 .card p{margin:0}
 .icon{font-size:30px;line-height:1;margin-bottom:8px}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding:0;list-style:none}
@@ -109,7 +109,7 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--ice)}
 details .rel{padding:8px 0}
 /* roadmap */
 .lane h3{display:flex;align-items:center;gap:8px}
-.tag{font:500 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag{font:500 11.5px var(--f-mono);padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .lane ul{margin:8px 0 0;padding-left:20px}.lane li{margin:6px 0}
 .credit{color:var(--good);font-size:14.5px}
 /* you said */
@@ -118,7 +118,7 @@ details .rel{padding:8px 0}
 .who{font:500 13px var(--f-mono);color:var(--amber)}
 .quote{font:700 22px/1.35 var(--f-body);margin:0 0 4px}
 /* players on X */
-.xh{font:800 22px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 10px}
+.xh{font:800 22px/1.1 var(--f-display);letter-spacing:.02em;margin:0 0 10px}
 .xposts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .xpost{display:grid;gap:10px;align-content:start}
 .xhead{display:flex;gap:10px;align-items:center}
@@ -152,7 +152,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <main>
   <div class="wrap hero">
     <div>
-      <span class="status"><i></i>Beta · v25.16 · updated Dec 4, 2026</span>
+      <span class="status"><i></i>Beta, v25.17, updated Dec 5, 2026</span>
       <p class="eyebrow" style="margin:0 0 6px;color:var(--amber)">The trading game you can hand your kid</p>
       <h1>Fork<span>line</span>: a free space trading game</h1>
       <p class="lede">A free, turn-based space trading game for phone and PC that grown-ups keep playing. You start with a ship and a loan. Buy where goods are made, sell where they're wanted, and pay off the debt before the interest grows. Grow your fund. Clear your debt. Fork.</p>
@@ -187,6 +187,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <h2>What's new</h2>
       <p class="sub">Every build is tested with seeded balance bots and a phone-size check before it ships. Most changes come straight from tester reports.</p>
       <div class="card">
+        <div class="rel"><div class="ver">v25.17<small>Dec 5, 2026</small></div><div><h3>A cleaner look</h3><ul><li>Plainer type, calmer labels and fewer separators, after feedback from Reddit.</li><li>Boxes and colors simplified. Nothing about play has changed.</li></ul></div></div>
         <div class="rel"><div class="ver">v25.16<small>Dec 4, 2026</small></div><div><h3>New here? Start with the Beginner mission</h3><ul>
           <li>The first time you play, the Beginner mission is at the top of the start screen: 10 days, 3 goods and a coach that shows each next move. The Daily Mission and the full missions are right below it.</li>
           <li>Once you have finished a mission, the start screen goes back to the Daily Mission first.</li>
@@ -292,10 +293,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <h2>Story seasons</h2>
       <p class="sub">After launch, Forkline's story grows one chapter a month, three chapters a season, each tied to real space science happening that month. These are working titles: plans can change, and testers help shape them.</p>
       <div class="grid2">
-        <div class="card"><p class="who">Season 1 · working title</p><h3>The KESTREL Question</h3><p>Tallis Freight's rival probe keeps undercutting your routes. Who programmed it, and why does it know where you're going?</p></div>
-        <div class="card"><p class="who">Season 2 · working title</p><h3>Inheritance</h3><p>A fork comes back changed. What does a copy owe its original?</p></div>
-        <div class="card"><p class="who">Season 3 · working title</p><h3>Colony Councils</h3><p>A colony runs short, and the councils vote on who supplies them.</p></div>
-        <div class="card"><p class="who">Season 4 · working title</p><h3>Open Lanes</h3><p>The Solar Transit Authority opens shared trade lanes, and the solar system starts to feel a lot less empty.</p></div>
+        <div class="card"><p class="who">Season 1, working title</p><h3>The KESTREL Question</h3><p>Tallis Freight's rival probe keeps undercutting your routes. Who programmed it, and why does it know where you're going?</p></div>
+        <div class="card"><p class="who">Season 2, working title</p><h3>Inheritance</h3><p>A fork comes back changed. What does a copy owe its original?</p></div>
+        <div class="card"><p class="who">Season 3, working title</p><h3>Colony Councils</h3><p>A colony runs short, and the councils vote on who supplies them.</p></div>
+        <div class="card"><p class="who">Season 4, working title</p><h3>Open Lanes</h3><p>The Solar Transit Authority opens shared trade lanes, and the solar system starts to feel a lot less empty.</p></div>
       </div>
       <p class="sub" style="margin:16px 0 0">We plan to keep finished chapters playable, so nobody misses the story.</p>
     </div>
@@ -307,9 +308,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <p class="sub">Real feedback from testers and what it changed. Testers are listed by callsign only when they agree to it.</p>
       <h3 class="xh">Players on X</h3>
       <div class="xposts">
-        <article class="card xpost"><div class="xhead"><span class="xav" aria-hidden="true">B</span><span><b>BowtiedPassport</b><small>on X · Oct 28, 2026</small></span></div>
+        <article class="card xpost"><div class="xhead"><span class="xav" aria-hidden="true">B</span><span><b>BowtiedPassport</b><small>on X, Oct 28, 2026</small></span></div>
           <p class="xt">I was suspicious at first. But this is a fun game.</p></article>
-        <article class="card xpost"><div class="xhead"><span class="xav" aria-hidden="true">D</span><span><b>Dekan</b><small>@DekanBro · Oct 31, 2026</small></span></div>
+        <article class="card xpost"><div class="xhead"><span class="xav" aria-hidden="true">D</span><span><b>Dekan</b><small>@DekanBro, Oct 31, 2026</small></span></div>
           <p class="xt">really clean, skipped the tutorial and still got the loop right away. debt pressure works. would love more of a moment on big good/bad trades though, right now it's mostly just a ding. a screen punch or number pop would make those swings hit</p>
           <p class="xa">→ On our list: a bigger moment for big wins and losses.</p>
           <a class="xl" href="https://x.com/DekanBro" target="_blank" rel="noopener">View on X ↗</a></article>
@@ -345,7 +346,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div class="wrap">
       <h2>Devlog</h2>
       <p class="sub">Watch the game get built: update walkthroughs and one-minute devlogs on what testers said and what changed.</p>
-      <!--devlog-latest--><div class="grid2"><a class="card dlv" href="/devlog/#walkthrough"><img src="https://i.ytimg.com/vi/FPY5lVzoReM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="eyebrow">v25.10 · Video · 9:57</span><b>I fixed my game&#x27;s first mission after testers got lost</b></a><a class="card dlv" href="/devlog/#shorts"><img src="https://i.ytimg.com/vi/yQp2cgfQc2w/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="eyebrow">v25.10 · Short · 1:17</span><b>Testers didn&#x27;t get the goal, so I fixed it</b></a></div><!--/devlog-latest-->
+      <!--devlog-latest--><div class="grid2"><a class="card dlv" href="/devlog/#walkthrough"><img src="https://i.ytimg.com/vi/FPY5lVzoReM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="eyebrow">v25.10, Video, 9:57</span><b>I fixed my game&#x27;s first mission after testers got lost</b></a><a class="card dlv" href="/devlog/#shorts"><img src="https://i.ytimg.com/vi/yQp2cgfQc2w/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="eyebrow">v25.10, Short, 1:17</span><b>Testers didn&#x27;t get the goal, so I fixed it</b></a></div><!--/devlog-latest-->
       <p style="margin-top:16px"><a href="/devlog/">All devlog videos by category →</a></p>
     </div>
   </section>
@@ -394,7 +395,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <footer>
   <div class="wrap">
     <div>Forkline, from Songtan Labs. Made by <a href="https://jvholmes87.github.io/forkline/" target="_blank" rel="noopener">Jason Von Holmes</a>.</div>
-    <div><a href="mailto:hello@playforkline.com">hello@playforkline.com</a> · <a href="https://jvholmes87.github.io/" target="_blank" rel="noopener">@jasonvonholmes</a></div>
+    <div><a href="mailto:hello@playforkline.com">hello@playforkline.com</a>, <a href="https://jvholmes87.github.io/" target="_blank" rel="noopener">@jasonvonholmes</a></div>
     <div>Built to an E for Everyone standard. No pop-up ads, no tracking cookies.</div>
   </div>
 </footer>
